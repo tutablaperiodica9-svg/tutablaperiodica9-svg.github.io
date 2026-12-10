@@ -662,5 +662,43 @@
   setTimeout(refresh, 1500);
 })();
 </script>
+<script>
+/* Navidad: gorro en el matraz + nieve suave en la cabecera (1 dic – 6 ene) */
+(function(){
+  var d = new Date(), m = d.getMonth(), day = d.getDate();
+  if (!((m === 11) || (m === 0 && day <= 6))) return;
+  var badge = document.querySelector(".brand-badge"), top = document.querySelector("header.topbar");
+  if (!badge || !top) return;
+  var EN = (document.documentElement.lang || "es").slice(0,2) === "en";
+  var st = document.createElement("style");
+  st.textContent =
+    ".brand-badge{position:relative;overflow:visible!important}" +
+    ".xm-hat{position:absolute;top:-20px;right:-4px;width:40px;height:35px;transform:rotate(16deg);pointer-events:none;filter:drop-shadow(0 2px 2px rgba(0,0,0,.35));z-index:2}" +
+    "header.topbar{position:relative}" +
+    ".xm-snow{position:absolute;inset:0;border-radius:inherit;overflow:hidden;pointer-events:none}" +
+    ".xm-snow i{position:absolute;top:-10px;border-radius:50%;background:#fff;opacity:.75;animation:xmfall linear infinite}" +
+    "@keyframes xmfall{to{transform:translate3d(var(--dx),230px,0)}}" +
+    "@media (prefers-reduced-motion:reduce){.xm-snow{display:none}}";
+  document.head.appendChild(st);
+
+  var hat = document.createElementNS("http://www.w3.org/2000/svg","svg");
+  hat.setAttribute("viewBox","0 0 64 56"); hat.setAttribute("class","xm-hat"); hat.setAttribute("aria-hidden","true");
+  hat.innerHTML =
+    '<path d="M8 44 C14 22 26 8 44 6 C52 6 56 14 54 22 L50 22 C50 16 46 13 41 15 C32 20 26 32 24 44 Z" fill="#dc2626"/>' +
+    '<path d="M14 40 C20 24 30 13 42 11" stroke="#991b1b" stroke-width="2" fill="none" opacity=".5"/>' +
+    '<rect x="4" y="40" width="30" height="11" rx="5.5" fill="#f8fafc"/>' +
+    '<circle cx="52" cy="25" r="6.5" fill="#f8fafc"/>';
+  badge.appendChild(hat);
+  badge.setAttribute("title", EN ? "Happy holidays! 🎄" : "¡Felices fiestas! 🎄");
+
+  var snow = document.createElement("div"); snow.className = "xm-snow"; snow.setAttribute("aria-hidden","true");
+  for (var i = 0; i < 16; i++){
+    var f = document.createElement("i"), s = 2 + Math.random()*3;
+    f.style.cssText = "left:" + (Math.random()*100) + "%;width:" + s + "px;height:" + s + "px;animation-duration:" + (7 + Math.random()*7) + "s;animation-delay:-" + (Math.random()*14) + "s;--dx:" + (Math.random()*40 - 20) + "px";
+    snow.appendChild(f);
+  }
+  top.insertBefore(snow, top.firstChild);
+})();
+</script>
 </body>
 </html>
