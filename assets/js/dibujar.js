@@ -106,12 +106,12 @@
       host.innerHTML = "";
       /* Agrandar: la librería escala todo con devicePixelRatio la primera vez que dibuja. */
       var F = Math.max(1, Math.min(1.6, (host.clientHeight - 12) / 365));
-      var real = window.devicePixelRatio || 1, faked = false;
+      var real = window.devicePixelRatio || 1, faked = false, origDesc = Object.getOwnPropertyDescriptor(window, "devicePixelRatio");
       if (!window.__ttpdScaled){
         try { Object.defineProperty(window, "devicePixelRatio", { configurable: true, get: function(){ return real * F; } }); faked = true; } catch(e){}
         window.__ttpdScaled = true;
       }
-      try { ed = new OCL.CanvasEditor(host); } finally { if (faked) { try { delete window.devicePixelRatio; } catch(e){} } }
+      try { ed = new OCL.CanvasEditor(host); } finally { if (faked) { try { if (origDesc) Object.defineProperty(window, "devicePixelRatio", origDesc); else delete window.devicePixelRatio; } catch(e){} } }
       window.__ttpdEditor = ed;
       ov.querySelector(".ttpd-clear").onclick = function(){ ed.clearAll(); say(""); };
       ov.querySelector(".ttpd-check").onclick = function(){
