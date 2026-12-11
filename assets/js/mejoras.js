@@ -11,7 +11,8 @@ var T = EN ? {
   none: "You don't have any saved mistakes yet. Every time you get one wrong in formulation (inorganic or organic) it is saved here so you can review it later.",
   noneDue: "Nothing to review today. You have {n} saved; the next review is on {date}.",
   done: "Review finished: {ok} of {t} correct. Come back in a few days for the next round.",
-  info: "Each mistake comes back after 1, 3 and 7 days. Get it right three times in a row and it leaves the list. Saved on this device.",
+  info: "Each mistake comes back after 1, 3 and 7 days. Get it right three times in a row and it leaves the list.",
+  infoLocal: "Saved on this device only.", infoAcc: "Saved in your account: you have it on all your devices.", infoCta: "Create a free account to have it on all your devices",
   prog: "{i} of {t}", nudge: "You're doing great! Create a free account so you don't lose your progress.", nudgeBtn: "Create account", later: "Later"
 } : {
   btn: "🔁 Repasar mis fallos", title: "Repasar mis fallos", inorg: "Inorgánica", org: "Orgánica",
@@ -22,7 +23,8 @@ var T = EN ? {
   none: "Aún no tienes fallos guardados. Cada vez que falles un ejercicio de formulación (inorgánica u orgánica) se guardará aquí para repasarlo más tarde.",
   noneDue: "Hoy no tienes nada pendiente. Tienes {n} guardados; el próximo repaso es el {date}.",
   done: "Repaso terminado: {ok} de {t} correctos. Vuelve dentro de unos días para la siguiente ronda.",
-  info: "Cada fallo vuelve a salir al cabo de 1, 3 y 7 días. Si lo aciertas tres veces seguidas, sale de la lista. Se guarda en este dispositivo.",
+  info: "Cada fallo vuelve a salir al cabo de 1, 3 y 7 días. Si lo aciertas tres veces seguidas, sale de la lista.",
+  infoLocal: "Solo se guarda en este dispositivo.", infoAcc: "Se guarda en tu cuenta: lo tienes en todos tus dispositivos.", infoCta: "Crea una cuenta gratis para tenerlo en todos tus dispositivos",
   prog: "{i} de {t}", nudge: "¡Vas muy bien! Crea una cuenta gratis para no perder tu progreso.", nudgeBtn: "Crear cuenta", later: "Más tarde"
 };
 function fill(s, o){ return s.replace(/\{(\w+)\}/g, function(_, k){ return o[k] != null ? o[k] : ""; }); }
@@ -47,17 +49,18 @@ document.addEventListener("click", function(e){
 
 /* ---------- almacén de fallos ---------- */
 function load(){ try { var o = JSON.parse(localStorage.getItem(KEY) || "{}"); return o && typeof o === "object" ? o : {}; } catch(e){ return {}; } }
-function save(o){
+function save(o, silent){
   try {
     var ids = Object.keys(o);
     if (ids.length > 150){ ids.sort(function(a, b){ return (o[a].t || 0) - (o[b].t || 0); }); ids.slice(0, ids.length - 150).forEach(function(k){ delete o[k]; }); }
     localStorage.setItem(KEY, JSON.stringify(o));
   } catch(e){}
   updateBtns();
+  if (!silent) schedulePush();
 }
 function addFail(it){
   var o = load(), id = it.k + "|" + it.d + "|" + it.p, old = o[id];
-  it.b = 0; it.due = Date.now(); it.t = Date.now(); it.n = (old && old.n || 0) + 1;
+  it.b = 0; it.due = Date.now(); it.t = Date.now(); it.u = Date.now(); it.n = (old && old.n || 0) + 1;
   o[id] = it; save(o);
 }
 function dueList(o){ var now = Date.now(); return Object.keys(o).filter(function(k){ return o[k].due <= now; }).sort(function(a, b){ return o[a].due - o[b].due; }); }
@@ -152,13 +155,16 @@ setInterval(updateBtns, 60000);
 function openReview(){
   var o = load(), ids = dueList(o).slice(0, 10), total = Object.keys(o).length;
   var ov = document.createElement("div"); ov.className = "ttpf-ov";
-  ov.innerHTML = '<div class="ttpf-box" role="dialog" aria-modal="true"><div class="ttpf-top"><h2>' + esc(T.title) + '</h2><button type="button" class="ttpf-x" aria-label="' + esc(T.close) + '">×</button></div><div class="ttpf-body"></div><div class="ttpf-info">' + esc(T.info) + '</div></div>';
+  ov.innerHTML = '<div class="ttpf-box" role="dialog" aria-modal="true"><div class="ttpf-top"><h2>' + esc(T.title) + '</h2><button type="button" class="ttpf-x" aria-label="' + esc(T.close) + '">×</button></div><div class="ttpf-body"></div><div class="ttpf-info">' + esc(T.info) + ' ' + (session() ? esc(T.infoAcc) : esc(T.infoLocal) + ' <a href="#" class="ttpf-cta">' + esc(T.infoCta) + '</a>') + '</div></div>';
   document.body.appendChild(ov);
   var body = ov.querySelector(".ttpf-body"), i = 0, okN = 0;
   function close(){ ov.remove(); document.removeEventListener("keydown", onKey); updateBtns(); }
   function onKey(e){ if (e.key === "Escape") close(); }
   document.addEventListener("keydown", onKey);
-  ov.addEventListener("click", function(e){ if (e.target === ov || e.target.closest(".ttpf-x")) close(); });
+  ov.addEventListener("click", function(e){
+    if (e.target === ov || e.target.closest(".ttpf-x")) close();
+    else if (e.target.closest(".ttpf-cta")){ e.preventDefault(); close(); ev("repaso-crear-cuenta"); if (window.TTP && window.TTP.abrir) window.TTP.abrir(); }
+  });
   if (!total){ body.innerHTML = '<p>' + esc(T.none) + '</p>'; return; }
   if (!ids.length){
     var next = Math.min.apply(null, Object.keys(o).map(function(k){ return o[k].due; }));
@@ -181,7 +187,8 @@ function openReview(){
       answered = true;
       var a2 = load(), cur = a2[id];
       if (cur){
-        if (right){ cur.b = (cur.b || 0) + 1; if (cur.b >= STEPS.length) delete a2[id]; else cur.due = Date.now() + STEPS[cur.b - 1] * DAY; }
+        cur.u = Date.now();
+        if (right){ cur.b = (cur.b || 0) + 1; if (cur.b >= STEPS.length){ delete a2[id]; markDel(id); } else cur.due = Date.now() + STEPS[cur.b - 1] * DAY; }
         else { cur.b = 0; cur.due = Date.now() + DAY; }
         save(a2);
       }
@@ -210,6 +217,67 @@ function openReview(){
   show();
 }
 window.TTP_repaso = openReview;
+
+/* ---------- sincronización con la cuenta (Supabase, tabla "repaso") ----------
+   Usa la sesión que ya guarda la web (no crea otro cliente de Supabase).
+   Cada fallo lleva "u" (última modificación); los que se dominan quedan anotados
+   en "ttp_fallos_del" para que no reaparezcan desde otro dispositivo. */
+var SB = "https://syvptabjyzrtevmyawif.supabase.co", SBK = "sb_publishable_n-2L1YFi-X6OH9DMfPAxKQ_qZ6g1ETR";
+var AUTH = "sb-syvptabjyzrtevmyawif-auth-token", OWN = "ttp_fallos_uid", DELK = "ttp_fallos_del";
+var syncUid = null, ready = false, pushT = null, lastPull = 0, busy = false;
+function session(){
+  try {
+    var s = JSON.parse(localStorage.getItem(AUTH) || "null"); if (s && s.currentSession) s = s.currentSession;
+    if (!s || !s.access_token || !s.user || !s.user.id) return null;
+    if (s.expires_at && s.expires_at * 1000 < Date.now() + 30000) return null; /* la web lo renovará; se reintenta después */
+    return { uid: s.user.id, tok: s.access_token };
+  } catch(e){ return null; }
+}
+function loadDel(){ try { var d = JSON.parse(localStorage.getItem(DELK) || "{}"); return d && typeof d === "object" ? d : {}; } catch(e){ return {}; } }
+function saveDel(d){
+  var lim = Date.now() - 60 * DAY; Object.keys(d).forEach(function(k){ if (d[k] < lim) delete d[k]; });
+  try { localStorage.setItem(DELK, JSON.stringify(d)); } catch(e){}
+}
+function markDel(id){ var d = loadDel(); d[id] = Date.now(); saveDel(d); }
+function stamp(x){ return x ? (x.u || x.t || 0) : 0; }
+function api(s, method, path, body){
+  var h = { apikey: SBK, Authorization: "Bearer " + s.tok, "Content-Type": "application/json" };
+  if (method === "POST") h.Prefer = "resolution=merge-duplicates,return=minimal";
+  return fetch(SB + "/rest/v1/" + path, { method: method, headers: h, body: body ? JSON.stringify(body) : undefined })
+    .then(function(r){ if (!r.ok) throw new Error(r.status); return method === "GET" ? r.json() : null; });
+}
+function pull(force){
+  var s = session();
+  if (!s){ syncUid = null; ready = false; return; }
+  if (busy || (!force && s.uid === syncUid && Date.now() - lastPull < 60000)) return;
+  busy = true;
+  api(s, "GET", "repaso?select=fallos&user_id=eq." + encodeURIComponent(s.uid)).then(function(rows){
+    var rem = rows && rows[0] && rows[0].fallos || {}, ri = rem.items || {}, rd = rem.del || {};
+    var owner = null; try { owner = localStorage.getItem(OWN); } catch(e){}
+    var other = !!owner && owner !== s.uid, li = other ? {} : load(), ld = other ? {} : loadDel();
+    var del = {}, items = {};
+    [ld, rd].forEach(function(d){ Object.keys(d).forEach(function(k){ if (!(del[k] >= d[k])) del[k] = d[k]; }); });
+    Object.keys(li).concat(Object.keys(ri)).forEach(function(k){
+      if (items[k]) return;
+      var a = li[k], b = ri[k], w = stamp(a) >= stamp(b) ? a : b;
+      if (w && !(del[k] >= stamp(w))) items[k] = w;
+    });
+    saveDel(del); save(items, true);
+    try { localStorage.setItem(OWN, s.uid); } catch(e){}
+    var changed = JSON.stringify(load()) !== JSON.stringify(ri) || JSON.stringify(loadDel()) !== JSON.stringify(rd);
+    syncUid = s.uid; ready = true; lastPull = Date.now();
+    if (changed) push();
+  }).catch(function(){}).then(function(){ busy = false; });
+}
+function push(){
+  var s = session(); if (!s || !ready || s.uid !== syncUid) return;
+  api(s, "POST", "repaso?on_conflict=user_id", { user_id: s.uid, fallos: { v: 1, items: load(), del: loadDel() }, actualizado_en: new Date().toISOString() }).catch(function(){});
+}
+function schedulePush(){ clearTimeout(pushT); pushT = setTimeout(push, 1500); }
+window.addEventListener("storage", function(e){ if (e.key === AUTH) pull(true); });
+document.addEventListener("visibilitychange", function(){ if (!document.hidden) pull(false); });
+setInterval(function(){ var s = session(); if ((s && s.uid || null) !== syncUid) pull(true); }, 5000);
+setTimeout(function(){ pull(true); }, 800);
 
 /* ---------- aviso de registro sin interrumpir ---------- */
 window.TTP_avisoSuave = function(){
