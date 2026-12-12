@@ -25,6 +25,8 @@
     pEmpty: "You haven't answered anything yet. Try the quiz, the blank table or the nomenclature exercises: your progress will appear here.",
     pWarn: "⚠️ It is only saved in this browser. If you clear your data or change device, you will lose it.",
     pSave: "Save it to my free account", close: "Close",
+    wTitle: "Welcome to Tu Tabla Periódica! 🎉", wSub: "From now on everything you answer is saved in your account, on any device. Choose how to start:",
+    w1: "⚗️ Inorganic nomenclature", w1s: "Choose your level and practise with the explanation of every mistake", w2: "🧩 Fill in the blank periodic table", w2s: "Group by group, perfect for memorising it", w3: "✏️ Organic nomenclature", w3s: "Name compounds and draw the molecule", wLater: "Later",
     modes: { tabla: "Periodic table", formulacion: "Inorganic nomenclature", organica: "Organic nomenclature", isomeria: "Isomerism", ajuste: "Balancing equations", quiz: "Quiz", problemas: "Problems", otro: "Other" }
   } : {
     title: "Crea tu cuenta gratis y no pierdas nada",
@@ -48,6 +50,8 @@
     pEmpty: "Todavía no has respondido nada. Prueba el test, la tabla en blanco o la formulación: aquí irá apareciendo tu progreso.",
     pWarn: "⚠️ Solo se guarda en este navegador. Si borras los datos o cambias de móvil, se pierde.",
     pSave: "Guardarlo en mi cuenta gratis", close: "Cerrar",
+    wTitle: "¡Bienvenido/a a Tu Tabla Periódica! 🎉", wSub: "Desde ahora todo lo que respondas se guarda en tu cuenta, en cualquier dispositivo. Elige por dónde empezar:",
+    w1: "⚗️ Formulación inorgánica", w1s: "Elige tu curso y practica con la explicación de cada fallo", w2: "🧩 Rellena la tabla periódica en blanco", w2s: "Grupo a grupo, ideal para memorizarla", w3: "✏️ Formulación orgánica", w3s: "Nombra compuestos y dibuja la molécula", wLater: "Más tarde",
     modes: { tabla: "Tabla periódica", formulacion: "Formulación inorgánica", organica: "Formulación orgánica", isomeria: "Isomería", ajuste: "Ajuste de ecuaciones", quiz: "Test", problemas: "Problemas", otro: "Otros" }
   };
   var KEY = "ttp_local", HIDE = "ttp_banner_hide", TOK = "sb-syvptabjyzrtevmyawif-auth-token";
@@ -100,6 +104,8 @@
     ".ttpr-weak{margin:0;padding-left:18px;font-size:.9rem}.ttpr-weak li{margin:3px 0}" +
     ".ttpr-note{font-size:.82rem;color:var(--text-muted);margin:14px 0 10px}" +
     ".ttpr-pm .ttpr-cta{width:100%}" +
+    ".ttpr-wopt{display:block;width:100%;text-align:left;margin:8px 0;padding:12px 14px;border:1px solid var(--border);border-radius:var(--radius-sm);background:var(--bg-soft,rgba(255,255,255,.04));color:var(--text);font:inherit;cursor:pointer}" +
+    ".ttpr-wopt:hover,.ttpr-wopt:focus{border-color:var(--accent)}.ttpr-wopt b{display:block;font-size:1rem}.ttpr-wopt span{display:block;font-size:.85rem;color:var(--text-muted);margin-top:2px}" +
     "@media (max-width:640px){.ttpr-kp{grid-template-columns:repeat(2,1fr)}}" +
     "@media (max-width:640px){.ttpr-ban{margin:10px 8px 0}.ttpr-act{flex:1 1 100%}.ttpr-toast{left:12px;right:12px;max-width:none}}";
   document.head.appendChild(css);
@@ -233,7 +239,40 @@
     moving = false;
   }
 
-  function refresh(){ renderBanner(); renderPill(); migrate(); }
+  /* ---------- bienvenida justo después de registrarse ---------- */
+  function sessUser(){ try { var j = JSON.parse(get(TOK)); if (j && j.currentSession) j = j.currentSession; return j && j.user; } catch(e){ return null; } }
+  function count(path){ try { if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path: path + (EN ? "-en" : ""), title: path, event: true }); } catch(e){} }
+  function welcome(){
+    if (!loggedIn()) return;
+    var u = sessUser(); if (!u || !u.id || !u.created_at) return;
+    var k = "ttp_bienvenida_" + u.id;
+    if (get(k)) return;
+    if (Date.now() - new Date(u.created_at).getTime() > 30 * 60 * 1000){ set(k, "1"); return; } /* cuenta antigua: no se muestra */
+    set(k, "1");
+    setTimeout(showWelcome, 700);
+  }
+  function showWelcome(){
+    if (document.querySelector(".ttpr-wel")) return;
+    var opts = [["w1", EN ? "nomenclature" : "formulacion", "panel-formulation"], ["w2", EN ? "blank-table" : "tabla-en-blanco", "panel-exam"], ["w3", EN ? "organic-exercises" : "ejercicios-organica", "acc-orgex"]];
+    var ov = document.createElement("div"); ov.className = "ttpr-ov ttpr-wel";
+    ov.innerHTML = '<div class="ttpr-pm" role="dialog" aria-modal="true" aria-label="' + T.wTitle + '"><h2>' + T.wTitle + '<button type="button" class="ttpr-x" aria-label="' + T.close + '">×</button></h2>' +
+      '<p class="ttpr-note" style="margin-top:0">' + T.wSub + '</p>' +
+      opts.map(function(o, i){ return '<button type="button" class="ttpr-wopt" data-i="' + i + '"><b>' + T[o[0]] + '</b><span>' + T[o[0] + "s"] + '</span></button>'; }).join("") +
+      '<button type="button" class="ttpr-no" style="margin-top:10px">' + T.wLater + '</button></div>';
+    function close(){ ov.remove(); document.removeEventListener("keydown", onKey); }
+    function onKey(e){ if (e.key === "Escape") close(); }
+    ov.addEventListener("click", function(e){
+      var b = e.target.closest(".ttpr-wopt");
+      if (b){ var o = opts[+b.dataset.i]; count("evento/bienvenida-" + o[1]); close(); if (location.hash === "#" + o[1]) window.dispatchEvent(new HashChangeEvent("hashchange")); else location.hash = o[1];
+        setTimeout(function(){ var el = document.getElementById(o[2]); if (el && el.scrollIntoView) el.scrollIntoView({ behavior: "smooth", block: "start" }); }, 450); return; }
+      if (e.target === ov || e.target.closest(".ttpr-x") || e.target.closest(".ttpr-no")){ count("evento/bienvenida-luego"); close(); }
+    });
+    document.addEventListener("keydown", onKey);
+    document.body.appendChild(ov);
+    count("evento/bienvenida");
+  }
+
+  function refresh(){ renderBanner(); renderPill(); migrate(); welcome(); }
   var authBtn = document.getElementById("ttp-auth-btn");
   if (authBtn && window.MutationObserver) new MutationObserver(refresh).observe(authBtn, { childList: true, characterData: true, subtree: true });
   window.addEventListener("storage", refresh);
