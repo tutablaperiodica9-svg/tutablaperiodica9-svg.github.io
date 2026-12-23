@@ -237,10 +237,10 @@ function tablaSI(){
 function evento(n){ try { if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path: "evento/" + n, title: n, event: true }); } catch(e){} }
 function apunta(f, ok){
   var det = "factores de conversión: " + num(f.v) + " " + f.a.t + " → " + f.b.t, n = NIV[f.niv].n;
-  if (window.TTP && window.TTP.track){ try { window.TTP.track({ modo: "problemas", tema: "lab", nivel: n, acierto: ok, detalle: det }); } catch(e){} return; }
+  if (window.TTP && window.TTP.track){ try { window.TTP.track({ modo: "problemas", tema: "unidades", nivel: n, acierto: ok, detalle: det }); } catch(e){} return; }
   try {
     var a = JSON.parse(localStorage.getItem("ttp_local") || "[]"); if (!Array.isArray(a)) a = [];
-    a.push({ m: "problemas", t: "lab", n: n, a: ok, d: det, c: Date.now() });
+    a.push({ m: "problemas", t: "unidades", n: n, a: ok, d: det, c: Date.now() });
     localStorage.setItem("ttp_local", JSON.stringify(a.slice(-300)));
   } catch(e){}
 }
