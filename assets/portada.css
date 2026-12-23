@@ -147,7 +147,10 @@ html[data-theme] .fg-form{color:var(--accent);font-family:var(--texto);font-weig
 .temario span{display:block;font-size:.92rem;line-height:1.4;color:var(--muted)}
 .site-foot{text-align:left;font-size:.92rem;margin-top:34px;padding:18px 0;border-top:1px solid var(--border)}
 
-/* 10 Móvil */
+/* 10 Pantallas medianas y móvil: que el número atómico y la masa no se junten */
+.el-top{gap:3px}
+@media (max-width:1119px){.pt-grid{min-width:1180px}.lamina .pt-scroll{margin-top:16px}}
+@media (min-width:1120px) and (max-width:1260px){.el-tile{padding-left:4px;padding-right:4px}.el-top{font-size:.6rem}.el-name{font-size:.6rem}.lamina-rotulo .section-sub{display:none}.lamina-rotulo .toolbar{flex-wrap:wrap}.lamina-rotulo .toolbar input{flex:0 1 220px}}
 @media (max-width:760px){
   .app-wrap{padding:0 16px 24px}
   header.topbar{grid-template-columns:1fr;gap:12px;margin-bottom:20px}
@@ -155,7 +158,6 @@ html[data-theme] .fg-form{color:var(--accent);font-family:var(--texto);font-weig
   nav.tabs{flex-wrap:nowrap;overflow-x:auto;gap:0 22px;margin:2px -16px 0;padding:0 16px;scrollbar-width:none}
   nav.tabs .tab-btn{white-space:nowrap}
   .acc-body{padding-left:0}
-  .lamina .pt-scroll{margin-top:16px}
   details.acc>summary{display:block;position:relative;padding-left:28px}details.acc>summary::before{position:absolute;left:0}details.acc>summary .acc-sub{display:block;margin:4px 0 0;text-align:left}
   .ttpr-act{flex:1 1 100%}
 }
