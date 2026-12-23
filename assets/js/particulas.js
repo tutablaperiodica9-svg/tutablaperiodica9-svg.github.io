@@ -112,17 +112,17 @@ css.textContent =
   ".ttpp{--c1:var(--bg-card,var(--card));--c2:var(--bg-card-2,var(--card2));--in:var(--bg-input,var(--bg));--mu:var(--text-muted,var(--muted));--okc:var(--ok,#22c55e);--erc:var(--err,#ef4444);color:var(--text)}" +
   "@media (prefers-color-scheme:light){.ttpp{--okc:var(--ok,#15803d);--erc:var(--err,#b91c1c)}}" +
   ".ttpp *{box-sizing:border-box}.ttpp-niv,.ttpp-act{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0;align-items:center}" +
-  ".ttpp button{font:inherit;font-weight:700;font-size:.9rem;min-height:40px;padding:8px 15px;border-radius:10px;border:1px solid var(--border);background:var(--c2);color:var(--text);cursor:pointer}" +
+  ".ttpp button{font:inherit;font-weight:700;font-size:.9rem;min-height:40px;padding:8px 15px;border-radius:3px;border:1px solid var(--border);background:var(--c2);color:var(--text);cursor:pointer}" +
   ".ttpp button:hover{border-color:var(--accent)}.ttpp button:focus-visible,.ttpp input:focus-visible,.ttpp select:focus-visible{outline:2px solid var(--accent);outline-offset:1px}" +
-  ".ttpp .ttpp-niv button{border-radius:999px;font-size:.85rem}.ttpp .ttpp-niv button[aria-pressed=true]{background:linear-gradient(90deg,#22d3ee,#a78bfa);color:#06122b;border-color:transparent}" +
-  ".ttpp .ttpp-ok{background:linear-gradient(135deg,#15803d,#047857);color:#fff;border-color:transparent}.ttpp .ttpp-new{background:linear-gradient(135deg,#0369a1,#4f46e5);color:#fff;border-color:transparent}" +
+  ".ttpp .ttpp-niv button{border-radius:3px;font-size:.85rem}.ttpp .ttpp-niv button[aria-pressed=true]{background:var(--sel);color:var(--selt);border-color:transparent}" +
+  ".ttpp .ttpp-ok{background:var(--pri);color:#fff;border-color:transparent}.ttpp .ttpp-new{background:var(--pri);color:#fff;border-color:transparent}" +
   ".ttpp-d{color:var(--mu);font-size:.9rem;margin:6px 0}.ttpp-sc{margin-left:auto;color:var(--mu);font-size:.9rem}" +
-  ".ttpp-w{overflow-x:auto;border:1px solid var(--border);border-radius:12px}.ttpp table{width:100%;border-collapse:collapse;margin:0;font-size:1rem}" +
+  ".ttpp-w{overflow-x:auto;border:1px solid var(--border);border-radius:3px}.ttpp table{width:100%;border-collapse:collapse;margin:0;font-size:1rem}" +
   ".ttpp th,.ttpp td{border:0;border-bottom:1px solid var(--border);padding:8px 6px;text-align:center;vertical-align:middle}.ttpp tr:last-child td{border-bottom:0}" +
   ".ttpp th{background:var(--c2);font-size:.85rem;font-weight:700}.ttpp th abbr{display:none;text-decoration:none}.ttpp td.s{font-weight:800;font-size:1.1rem;white-space:nowrap}.ttpp td.s small{display:block;font-weight:500;font-size:.72rem;color:var(--mu)}" +
-  ".ttpp input,.ttpp select{width:100%;max-width:92px;min-width:0;height:40px;font:inherit;font-size:16px;text-align:center;border-radius:8px;border:1px solid var(--mu);background:var(--in);color:var(--text);padding:2px;margin:0 auto;display:block}" +
+  ".ttpp input,.ttpp select{width:100%;max-width:92px;min-width:0;height:40px;font:inherit;font-size:16px;text-align:center;border-radius:3px;border:1px solid var(--mu);background:var(--in);color:var(--text);padding:2px;margin:0 auto;display:block}" +
   ".ttpp .b{color:var(--okc);font-weight:800}.ttpp .m{color:var(--okc);font-weight:800}.ttpp .m s{display:block;color:var(--erc);font-weight:600;font-size:.82rem}.ttpp .v{color:var(--accent);font-weight:800}" +
-  ".ttpp-fb{margin-top:12px}.ttpp-fb p{margin:0 0 8px;font-weight:700}.ttpp-fb ul{margin:0;padding:0;list-style:none}.ttpp-fb li{border-left:3px solid var(--erc);background:var(--c2);padding:8px 12px;border-radius:0 8px 8px 0;margin:6px 0;line-height:1.5;font-size:.94rem}" +
+  ".ttpp-fb{margin-top:12px}.ttpp-fb p{margin:0 0 8px;font-weight:700}.ttpp-fb ul{margin:0;padding:0;list-style:none}.ttpp-fb li{border-left:3px solid var(--erc);background:var(--c2);padding:8px 12px;border-radius:0;margin:6px 0;line-height:1.5;font-size:.94rem}" +
   "@media (max-width:640px){.ttpp th,.ttpp td{padding:6px 2px}.ttpp th{font-size:.78rem}.ttpp th span{display:none}.ttpp th abbr{display:inline}.ttpp td.s{font-size:1rem;padding-left:4px}.ttpp td.s small{font-size:.64rem}.ttpp input,.ttpp select{height:44px}.ttpp select{font-size:15px}.ttpp-act button{flex:1 1 40%}.ttpp-sc{flex:1 1 100%;margin:0}}" +
   ".ttpp-print{display:none}@media print{body.ttpp-imp{background:#fff!important}body.ttpp-imp>*:not(.ttpp-print){display:none!important}body.ttpp-imp:before,body.ttpp-imp:after{display:none!important}" +
   "body.ttpp-imp .ttpp-print{display:block;color:#000;font-family:Arial,sans-serif;font-size:11pt}.ttpp-print h1{font-size:15pt;margin:0 0 4pt;color:#000;background:none;-webkit-text-fill-color:#000}.ttpp-print p{margin:0 0 8pt;color:#000}.ttpp-print table{width:100%;border-collapse:collapse}.ttpp-print th,.ttpp-print td{border:1px solid #000;padding:0 4pt;height:25pt;text-align:center;color:#000;background:#fff}.ttpp-print th{background:#eee}.ttpp-print .h{color:#000;font-weight:700}.ttpp-print section+section{break-before:page}}";
@@ -153,7 +153,7 @@ function pinta(){
     '<p class="ttpp-d">' + NIV[E.niv].d + " Rellena los huecos; puedes comprobar fila a fila.</p>" +
     '<div class="ttpp-w"><table><thead>' + cab() + "</thead><tbody>" + E.filas.map(function(f, i){ return "<tr>" + cols(E.niv).map(function(k){ return celda(f, i, k); }).join("") + "</tr>"; }).join("") + "</tbody></table></div>" +
     '<div class="ttpp-act">' + (q ? '<button type="button" class="ttpp-ok" data-a="ok">Comprobar</button><button type="button" data-a="ver">Ver solución</button>' : "") +
-    '<button type="button" class="ttpp-new" data-a="new">Nueva tabla</button><button type="button" data-a="imp">🖨️ Ficha para imprimir</button><span class="ttpp-sc">Casillas correctas: <b>' + E.ok + "</b> de " + E.tot + "</span></div>" +
+    '<button type="button" class="ttpp-new" data-a="new">Nueva tabla</button><button type="button" data-a="imp">Ficha para imprimir</button><span class="ttpp-sc">Casillas correctas: <b>' + E.ok + "</b> de " + E.tot + "</span></div>" +
     '<div class="ttpp-fb" aria-live="polite">' + (E.nota ? "<p>" + E.nota + "</p>" : "") + (err.length ? "<ul>" + err.join("") + "</ul>" : "") + "</div>";
 }
 function recoge(){ caja.querySelectorAll("[data-k]").forEach(function(x){ E.filas[+x.dataset.i].c[x.dataset.k].txt = x.value.trim(); }); }
@@ -166,7 +166,7 @@ function comprobar(){
     if (!f.track && ks.every(function(k){ return f.c[k].est === "ok" || f.c[k].est === "mal"; })){ f.track = true; filas.push([f, ks.every(function(k){ return f.c[k].est === "ok"; })]); }
   });
   E.ok += ok; E.tot += n;
-  E.nota = !n ? "Escribe al menos una casilla para comprobar." : ok === n ? (quedan() ? "¡Bien! Sigue con los huecos que faltan." : "¡Tabla completa y sin fallos en esta comprobación! 🎉") : ok + " de " + n + " correctas. Mira por qué:";
+  E.nota = !n ? "Escribe al menos una casilla para comprobar." : ok === n ? (quedan() ? "¡Bien! Sigue con los huecos que faltan." : "¡Tabla completa y sin fallos en esta comprobación!") : ok + " de " + n + " correctas. Mira por qué:";
   pinta();
   if (n) evento("particulas-comprobar");
   filas.forEach(function(x){ apunta(x[0], x[1]); });

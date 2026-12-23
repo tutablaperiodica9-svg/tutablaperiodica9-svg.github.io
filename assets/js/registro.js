@@ -23,10 +23,10 @@
     pAns: "answers", pOk: "correct", pStreak: "day streak", pToday: "today",
     pBy: "By section", pWeak: "Topics to review", pNoWeak: "Answer at least 3 questions of a topic to see which ones you should review.",
     pEmpty: "You haven't answered anything yet. Try the quiz, the blank table or the nomenclature exercises: your progress will appear here.",
-    pWarn: "⚠️ It is only saved in this browser. If you clear your data or change device, you will lose it.",
+    pWarn: "It is only saved in this browser. If you clear your data or change device, you will lose it.",
     pSave: "Save it to my free account", close: "Close",
-    wTitle: "Welcome to Tu Tabla Periódica! 🎉", wSub: "From now on everything you answer is saved in your account, on any device. Choose how to start:",
-    w1: "⚗️ Inorganic nomenclature", w1s: "Choose your level and practise with the explanation of every mistake", w2: "🧩 Fill in the blank periodic table", w2s: "Group by group, perfect for memorising it", w3: "✏️ Organic nomenclature", w3s: "Name compounds and draw the molecule", wLater: "Later",
+    wTitle: "Welcome to Tu Tabla Periódica!", wSub: "From now on everything you answer is saved in your account, on any device. Choose how to start:",
+    w1: "Inorganic nomenclature", w1s: "Choose your level and practise with the explanation of every mistake", w2: "Fill in the blank periodic table", w2s: "Group by group, perfect for memorising it", w3: "Organic nomenclature", w3s: "Name compounds and draw the molecule", wLater: "Later",
     modes: { tabla: "Periodic table", formulacion: "Inorganic nomenclature", organica: "Organic nomenclature", isomeria: "Isomerism", ajuste: "Balancing equations", quiz: "Quiz", problemas: "Problems", otro: "Other" }
   } : {
     title: "Crea tu cuenta gratis y no pierdas nada",
@@ -48,10 +48,10 @@
     pAns: "respuestas", pOk: "aciertos", pStreak: "días seguidos", pToday: "hoy",
     pBy: "Por apartado", pWeak: "Temas para repasar", pNoWeak: "Responde al menos 3 preguntas de un tema para ver cuáles te conviene repasar.",
     pEmpty: "Todavía no has respondido nada. Prueba el test, la tabla en blanco o la formulación: aquí irá apareciendo tu progreso.",
-    pWarn: "⚠️ Solo se guarda en este navegador. Si borras los datos o cambias de móvil, se pierde.",
+    pWarn: "Solo se guarda en este navegador. Si borras los datos o cambias de móvil, se pierde.",
     pSave: "Guardarlo en mi cuenta gratis", close: "Cerrar",
-    wTitle: "¡Bienvenido/a a Tu Tabla Periódica! 🎉", wSub: "Desde ahora todo lo que respondas se guarda en tu cuenta, en cualquier dispositivo. Elige por dónde empezar:",
-    w1: "⚗️ Formulación inorgánica", w1s: "Elige tu curso y practica con la explicación de cada fallo", w2: "🧩 Rellena la tabla periódica en blanco", w2s: "Grupo a grupo, ideal para memorizarla", w3: "✏️ Formulación orgánica", w3s: "Nombra compuestos y dibuja la molécula", wLater: "Más tarde",
+    wTitle: "¡Bienvenido/a a Tu Tabla Periódica!", wSub: "Desde ahora todo lo que respondas se guarda en tu cuenta, en cualquier dispositivo. Elige por dónde empezar:",
+    w1: "Formulación inorgánica", w1s: "Elige tu curso y practica con la explicación de cada fallo", w2: "Rellena la tabla periódica en blanco", w2s: "Grupo a grupo, ideal para memorizarla", w3: "Formulación orgánica", w3s: "Nombra compuestos y dibuja la molécula", wLater: "Más tarde",
     modes: { tabla: "Tabla periódica", formulacion: "Formulación inorgánica", organica: "Formulación orgánica", isomeria: "Isomería", ajuste: "Ajuste de ecuaciones", quiz: "Test", problemas: "Problemas", otro: "Otros" }
   };
   var KEY = "ttp_local", HIDE = "ttp_banner_hide", TOK = "sb-syvptabjyzrtevmyawif-auth-token";
@@ -77,7 +77,7 @@
   /* ---------- estilos ---------- */
   var css = document.createElement("style");
   css.textContent =
-    ".ttpr-ban{max-width:1400px;margin:14px auto 0;padding:16px 18px;border-radius:var(--radius);border:1px solid var(--accent);background:linear-gradient(135deg,rgba(34,211,238,.10),rgba(217,70,239,.10)),var(--bg-card);box-shadow:var(--shadow);display:flex;flex-wrap:wrap;gap:14px 22px;align-items:center}" +
+    ".ttpr-ban{max-width:1400px;margin:14px auto 0;padding:16px 18px;border-radius:var(--radius);border:1px solid var(--accent);background:var(--bg-card-2);box-shadow:var(--shadow);display:flex;flex-wrap:wrap;gap:14px 22px;align-items:center}" +
     ".ttpr-ban .ttpr-txt{flex:1 1 420px;min-width:0}" +
     ".ttpr-ban h2{margin:0 0 4px;font-size:1.15rem;color:var(--text)}" +
     ".ttpr-ban p{margin:0;color:var(--text-muted);font-size:.9rem}" +
@@ -85,11 +85,11 @@
     ".ttpr-ban li:before{content:'✓';color:var(--ok);font-weight:800;margin-right:7px}" +
     ".ttpr-have{margin-top:10px!important;color:var(--text)!important;background:var(--ok-bg);border-radius:var(--radius-sm);padding:7px 10px}" +
     ".ttpr-act{display:flex;flex-direction:column;gap:6px;align-items:stretch;flex:0 0 auto}" +
-    ".ttpr-cta{padding:12px 22px;border:none;border-radius:var(--radius-sm);font:inherit;font-weight:800;cursor:pointer;background:linear-gradient(135deg,var(--accent),var(--accent-2));color:#04121f;font-size:1rem}" +
+    ".ttpr-cta{padding:12px 22px;border:none;border-radius:var(--radius-sm);font:inherit;font-weight:800;cursor:pointer;background:var(--pri);color:#fff;font-size:1rem}" +
     ".ttpr-no{background:none;border:none;color:var(--text-muted);font:inherit;font-size:.85rem;cursor:pointer;text-decoration:underline}" +
-    ".ttpr-pill{position:fixed;left:50%;transform:translateX(-50%);bottom:14px;z-index:9000;padding:9px 16px;border-radius:999px;border:1px solid var(--accent);background:var(--bg-card);color:var(--text);font:inherit;font-size:.88rem;font-weight:700;cursor:pointer;box-shadow:var(--shadow);max-width:calc(100% - 24px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}" +
+    ".ttpr-pill{position:fixed;left:50%;transform:translateX(-50%);bottom:14px;z-index:9000;padding:9px 16px;border-radius:3px;border:1px solid var(--accent);background:var(--bg-card);color:var(--text);font:inherit;font-size:.88rem;font-weight:700;cursor:pointer;box-shadow:var(--shadow);max-width:calc(100% - 24px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}" +
     ".ttpr-toast{position:fixed;right:14px;bottom:64px;z-index:9001;max-width:330px;padding:12px 14px;border-radius:var(--radius-sm);background:var(--bg-card);border:1px solid var(--accent);color:var(--text);box-shadow:var(--shadow);font-size:.9rem}" +
-    ".ttpr-toast button{margin-top:8px;padding:7px 14px;border:none;border-radius:var(--radius-sm);font:inherit;font-weight:700;cursor:pointer;background:linear-gradient(135deg,var(--accent),var(--accent-2));color:#04121f}" +
+    ".ttpr-toast button{margin-top:8px;padding:7px 14px;border:none;border-radius:var(--radius-sm);font:inherit;font-weight:700;cursor:pointer;background:var(--pri);color:#fff}" +
     ".ttpr-see{background:none;border:1px solid var(--border);color:var(--text);border-radius:var(--radius-sm);padding:7px 12px;font:inherit;font-size:.85rem;font-weight:700;cursor:pointer}" +
     ".ttpr-ov{position:fixed;inset:0;z-index:9500;background:rgba(2,6,23,.65);display:flex;align-items:center;justify-content:center;padding:14px}" +
     ".ttpr-pm{width:100%;max-width:520px;max-height:90vh;overflow:auto;background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow);padding:18px;color:var(--text)}" +
@@ -100,7 +100,7 @@
     ".ttpr-kp div{background:var(--bg-soft,rgba(255,255,255,.04));border:1px solid var(--border);border-radius:var(--radius-sm);padding:8px;text-align:center}" +
     ".ttpr-kp b{display:block;font-size:1.3rem}.ttpr-kp span{font-size:.75rem;color:var(--text-muted)}" +
     ".ttpr-row{display:grid;grid-template-columns:1fr 2fr auto;gap:8px;align-items:center;font-size:.88rem;margin:5px 0}" +
-    ".ttpr-bar{height:8px;border-radius:99px;background:var(--border);overflow:hidden}.ttpr-bar i{display:block;height:100%;background:linear-gradient(90deg,var(--accent),var(--accent-2))}" +
+    ".ttpr-bar{height:8px;border-radius:3px;background:var(--border);overflow:hidden}.ttpr-bar i{display:block;height:100%;background:var(--accent)}" +
     ".ttpr-weak{margin:0;padding-left:18px;font-size:.9rem}.ttpr-weak li{margin:3px 0}" +
     ".ttpr-note{font-size:.82rem;color:var(--text-muted);margin:14px 0 10px}" +
     ".ttpr-pm .ttpr-cta{width:100%}" +
@@ -116,8 +116,8 @@
     var show = !loggedIn() && (+get(HIDE) || 0) < Date.now();
     if (!show){ if (ban){ ban.remove(); ban = null; } return; }
     var s = stats();
-    var html = '<div class="ttpr-txt"><h2>🎓 ' + T.title + '</h2><p>' + T.sub + '</p><ul><li>' + T.b1 + '</li><li>' + T.b2 + '</li><li>' + T.b3 + '</li><li>' + T.b4 + '</li></ul>' +
-      (s.n ? '<p class="ttpr-have">' + fmt(T.have, s) + ' <button type="button" class="ttpr-see">📊 ' + T.see + '</button></p>' : '') +
+    var html = '<div class="ttpr-txt"><h2>' + T.title + '</h2><p>' + T.sub + '</p><ul><li>' + T.b1 + '</li><li>' + T.b2 + '</li><li>' + T.b3 + '</li><li>' + T.b4 + '</li></ul>' +
+      (s.n ? '<p class="ttpr-have">' + fmt(T.have, s) + ' <button type="button" class="ttpr-see">' + T.see + '</button></p>' : '') +
       '</div><div class="ttpr-act"><button type="button" class="ttpr-cta">' + T.cta + '</button><button type="button" class="ttpr-no">' + T.later + '</button></div>';
     if (!ban){
       ban = document.createElement("section");
@@ -144,7 +144,7 @@
       pill.addEventListener("click", openPanel);
       document.body.appendChild(pill);
     }
-    pill.textContent = "📊 " + fmt(T.pill, s);
+    pill.textContent = "" + fmt(T.pill, s);
   }
 
 
@@ -167,10 +167,10 @@
       var k = r.m || "otro"; by[k] = by[k] || {n:0,ok:0}; by[k].n++; if (r.a) by[k].ok++;
       if (r.t){ var tk = k + "|" + r.t; tem[tk] = tem[tk] || {m:k,t:r.t,n:0,ok:0}; tem[tk].n++; if (r.a) tem[tk].ok++; }
     });
-    var h = '<div class="ttpr-pm" role="dialog" aria-modal="true" aria-label="' + esc(T.pTitle) + '"><h2>📊 ' + esc(T.pTitle) + '<button type="button" class="ttpr-x" aria-label="' + esc(T.close) + '">×</button></h2>';
+    var h = '<div class="ttpr-pm" role="dialog" aria-modal="true" aria-label="' + esc(T.pTitle) + '"><h2>' + esc(T.pTitle) + '<button type="button" class="ttpr-x" aria-label="' + esc(T.close) + '">×</button></h2>';
     if (!a.length){ h += '<p>' + esc(T.pEmpty) + '</p>'; }
     else {
-      h += '<div class="ttpr-kp"><div><b>' + s.n + '</b><span>' + T.pAns + '</span></div><div><b>' + s.p + '%</b><span>' + T.pOk + '</span></div><div><b>🔥 ' + streak(a) + '</b><span>' + T.pStreak + '</span></div><div><b>' + nToday + '</b><span>' + T.pToday + '</span></div></div>';
+      h += '<div class="ttpr-kp"><div><b>' + s.n + '</b><span>' + T.pAns + '</span></div><div><b>' + s.p + '%</b><span>' + T.pOk + '</span></div><div><b>' + streak(a) + '</b><span>' + T.pStreak + '</span></div><div><b>' + nToday + '</b><span>' + T.pToday + '</span></div></div>';
       h += '<h3>' + T.pBy + '</h3>';
       Object.keys(by).sort(function(x,y){ return by[y].n - by[x].n; }).forEach(function(k){
         var p = Math.round(100*by[k].ok/by[k].n);

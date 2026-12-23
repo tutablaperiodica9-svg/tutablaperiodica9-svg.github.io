@@ -3,13 +3,13 @@
 "use strict";
 var EN = (document.documentElement.lang || "es").slice(0,2) === "en";
 var T = EN ? {
-  btn: "📲 Install app", title: "Install the app", close: "Close",
+  btn: "Install app", title: "Install the app", close: "Close",
   sub: "You will have it as one more app on your phone, and it also works without internet.",
   ios: ["Tap the <b>Share</b> button " + "{i}" + " (a square with an arrow pointing up). If you can't see it, tap the <b>•••</b> button first.", "Scroll down and tap <b>Add to Home Screen</b>.", "Tap <b>Add</b>. Done: open it from its icon."],
   inapp: ["Tap the menu <b>•••</b> or <b>⋮</b> of this window.", "Choose <b>Open in browser</b> (Safari or Chrome).", "There, tap <b>Install app</b> again."],
   off: "You are offline: you can keep practising. ", offAcc: "Your answers will be saved to your account when you are back online."
 } : {
-  btn: "📲 Instalar app", title: "Instalar la app", close: "Cerrar",
+  btn: "Instalar app", title: "Instalar la app", close: "Cerrar",
   sub: "La tendrás como una app más en el móvil y también funciona sin internet.",
   ios: ["Toca el botón <b>Compartir</b> " + "{i}" + " (un cuadrado con una flecha hacia arriba). Si no lo ves, toca antes el botón <b>•••</b>.", "Baja y toca <b>Añadir a pantalla de inicio</b>.", "Toca <b>Añadir</b>. Listo: ábrela desde su icono."],
   inapp: ["Toca el menú <b>•••</b> o <b>⋮</b> de esta ventana.", "Elige <b>Abrir en el navegador</b> (Safari o Chrome).", "Allí, toca otra vez <b>Instalar app</b>."],
@@ -69,7 +69,7 @@ function boton(clase, antes, dentro){
   if (!dentro) return;
   var b = document.createElement("button"); b.type = "button"; b.className = clase + " ttpi-btn"; b.textContent = T.btn; b.style.display = "none";
   b.addEventListener("click", instalar);
-  dentro.insertBefore(b, antes || null); btns.push(b);
+  (antes ? antes.parentNode : dentro).insertBefore(b, antes || null); btns.push(b);
 }
 boton("theme-toggle", document.getElementById("lang-sel"), document.querySelector(".top-actions"));
 boton("btn btn-secondary", document.getElementById("share-msg"), document.querySelector(".share-row"));

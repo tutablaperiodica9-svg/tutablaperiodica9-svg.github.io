@@ -13,7 +13,7 @@ function plainDigits(s){ return String(s).replace(/[₀-₉]/g, function(c){ ret
 function fmt(x, dec){ if (x == null || x === "" || isNaN(+x)) return null; var v = (+x).toFixed(dec == null ? 2 : dec); if (v.indexOf(".") >= 0) v = v.replace(/\.?0+$/,""); return EN ? v : v.replace(".", ","); }
 var css = document.createElement("style");
 css.textContent =
-".ttp-why{margin:0 0 8px;padding:8px 10px;border-radius:8px;background:rgba(250,204,21,.12);border-left:3px solid #facc15;line-height:1.45}" +
+".ttp-why{margin:0 0 8px;padding:8px 10px;border-radius:3px;background:rgba(250,204,21,.12);border-left:3px solid #facc15;line-height:1.45}" +
 ".ttp-why b{color:#facc15}" +
 ".ttpc-ov{position:fixed;inset:0;z-index:9600;background:rgba(2,6,23,.7);display:flex;align-items:flex-start;justify-content:center;padding:16px;overflow:auto}" +
 ".ttpc-box{width:100%;max-width:980px;background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow);padding:16px;color:var(--text)}" +
@@ -23,7 +23,7 @@ css.textContent =
 ".ttpc-tw{overflow-x:auto}.ttpc-t{width:100%;border-collapse:collapse;font-size:.92rem}" +
 ".ttpc-t th,.ttpc-t td{padding:7px 8px;border-bottom:1px solid var(--border);text-align:center;vertical-align:middle}" +
 ".ttpc-t td:first-child{text-align:left;color:var(--text-muted);white-space:nowrap}" +
-".ttpc-t .hi{color:#4ade80;font-weight:700}.ttpc-t .lo{color:#60a5fa;font-weight:700}" +
+".ttpc-t .hi{color:var(--ok);font-weight:700}.ttpc-t .lo{color:var(--accent);font-weight:700}" +
 ".ttpc-sym{display:inline-flex;width:58px;height:58px;font-size:1.5rem;margin:0 auto 4px}" +
 ".ttpc-ex{margin-top:14px}.ttpc-ex h3{font-size:1rem;margin:0 0 6px}.ttpc-ex ul{margin:0;padding-left:20px;line-height:1.55}.ttpc-ex li{margin-bottom:6px}" +
 ".ttpc-leg{font-size:.8rem;color:var(--text-muted);margin-top:6px}" +
@@ -34,8 +34,8 @@ document.head.appendChild(css);
 1) COMPARADOR DE ELEMENTOS
 ========================================================= */
 var T = EN ? {
-open: "⚖️ Compare elements", title: "Compare elements", ph1: "First element", ph2: "Second element", ph3: "Add a third (optional)",
-fromModal: "⚖️ Compare with another element", close: "Close",
+open: "Compare elements", title: "Compare elements", ph1: "First element", ph2: "Second element", ph3: "Add a third (optional)",
+fromModal: "Compare with another element", close: "Close",
 rows: ["Atomic number (Z)","Group / Period","Type","State (25 °C)","Atomic mass","Electron configuration","Electronegativity (Pauling)","1st ionisation energy","Density","Melting point","Boiling point","Oxidation states"],
 gp: "Group {g} · Period {p}", fblock: "f-block · Period {p}",
 legend: "Green = highest value, blue = lowest (for numerical properties).",
@@ -62,8 +62,8 @@ apolar: "<b>nonpolar covalent bond</b> (electrons shared almost equally)",
 formula: " Possible compound: <b>{f}</b> (crossing the charges {cp} and {cn} and simplifying).",
 stateLine: "<b>State</b>: {list}."
 } : {
-open: "⚖️ Comparar elementos", title: "Comparar elementos", ph1: "Primer elemento", ph2: "Segundo elemento", ph3: "Añadir un tercero (opcional)",
-fromModal: "⚖️ Comparar con otro elemento", close: "Cerrar",
+open: "Comparar elementos", title: "Comparar elementos", ph1: "Primer elemento", ph2: "Segundo elemento", ph3: "Añadir un tercero (opcional)",
+fromModal: "Comparar con otro elemento", close: "Cerrar",
 rows: ["Número atómico (Z)","Grupo / Periodo","Tipo","Estado (25 °C)","Masa atómica","Configuración electrónica","Electronegatividad (Pauling)","1.ª energía de ionización","Densidad","Punto de fusión","Punto de ebullición","Estados de oxidación"],
 gp: "Grupo {g} · Periodo {p}", fblock: "Bloque f · Periodo {p}",
 legend: "Verde = valor más alto, azul = más bajo (en las propiedades numéricas).",
@@ -230,7 +230,7 @@ h += '<td' + (cl ? ' class="' + cl + '"' : '') + '>' + esc(c.v) + '</td>';
 h += '</tr>';
 });
 h += '</tbody></table></div><div class="ttpc-leg">' + T.legend + '</div>';
-h += '<div class="ttpc-ex"><h3>💡 ' + T.why + '</h3><ul>' + explain(list).map(function(s){ return '<li>' + s + '</li>'; }).join("") + '</ul></div>';
+h += '<div class="ttpc-ex"><h3>' + T.why + '</h3><ul>' + explain(list).map(function(s){ return '<li>' + s + '</li>'; }).join("") + '</ul></div>';
 res.innerHTML = h;
 }
 function openCompare(preset){
@@ -603,7 +603,7 @@ var prompt = (document.getElementById("form-exercise-box") || {}).textContent ||
 var f2n = prompt.indexOf(formula) >= 0;
 var msg = f2n ? whyName(ans, formula, names) : whyFormula(ans, formula, names, expl);
 if (!msg) return;
-var d = document.createElement("div"); d.className = "ttp-why"; d.innerHTML = "🔎 <b>" + W.head + "</b> " + msg;
+var d = document.createElement("div"); d.className = "ttp-why"; d.innerHTML = "<b>" + W.head + "</b> " + msg;
 box.insertBefore(d, box.firstChild);
 } catch(e){}
 }, 0);

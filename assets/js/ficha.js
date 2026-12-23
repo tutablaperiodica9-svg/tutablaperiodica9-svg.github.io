@@ -50,7 +50,7 @@ function apunta(p, ok){
   if (!avisado){ avisado = true; try { window.goatcounter.count({ path: "evento/ficha-responder", title: "ficha-responder", event: true }); } catch(e){} }
 }
 var css = document.createElement("style");
-css.textContent = "#ttpm button{font:inherit;font-weight:700;min-height:42px;padding:8px 14px;border-radius:10px;border:1px solid var(--border);background:var(--card2);color:var(--text);cursor:pointer}#ttpm button:hover:not(:disabled){border-color:var(--accent)}#ttpm button:focus-visible{outline:2px solid var(--accent);outline-offset:1px}#ttpm button:disabled{cursor:default;opacity:.75}#ttpm .b{border:2px solid #16a34a;opacity:1!important}#ttpm .m{border:2px solid #ef4444;opacity:1!important}#ttpm .op{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}#ttpm .card p{margin:0 0 6px}#ttpm .x{margin-top:8px!important}";
+css.textContent = "#ttpm button{font:inherit;font-weight:700;min-height:42px;padding:8px 14px;border-radius:3px;border:1px solid var(--border);background:var(--card2);color:var(--text);cursor:pointer}#ttpm button:hover:not(:disabled){border-color:var(--accent)}#ttpm button:focus-visible{outline:2px solid var(--accent);outline-offset:1px}#ttpm button:disabled{cursor:default;opacity:.75}#ttpm .b{border:2px solid #16a34a;opacity:1!important}#ttpm .m{border:2px solid #ef4444;opacity:1!important}#ttpm .op{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}#ttpm .card p{margin:0 0 6px}#ttpm .x{margin-top:8px!important}";
 document.head.appendChild(css);
 function pinta(){
   var n = R.filter(function(x){ return x != null; }).length, ok = R.filter(function(x, i){ return x != null && L[i].o[x] === L[i].r; }).length;

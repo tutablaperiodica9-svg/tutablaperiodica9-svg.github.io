@@ -4,8 +4,8 @@
    - Nunca toca las estadísticas (GoatCounter) ni los datos de las cuentas (Supabase).
    Para vaciar todas las copias guardadas, cambia el número de CACHE. */
 "use strict";
-var CACHE = "ttp-1";
-var BASE = ["/manifest.webmanifest", "/assets/temas.css?v=2", "/assets/js/tema.js?v=1", "/favicon.svg", "/favicon-32.png", "/icon-192.png"];
+var CACHE = "ttp-2";
+var BASE = ["/manifest.webmanifest", "/assets/base.css?v=1", "/assets/temas.css?v=3", "/assets/portada.css?v=1", "/assets/js/tema.js?v=2", "/assets/fuentes/IBMPlexSans-Regular-Latin1.woff2", "/assets/fuentes/IBMPlexSans-SemiBold-Latin1.woff2", "/assets/fuentes/IBMPlexSansCondensed-Bold-Latin1.woff2", "/favicon.svg", "/favicon-32.png", "/icon-192.png"];
 var CDN = "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2";
 var ESPERA = 4000; /* ms que se espera a internet si ya hay copia de la página */
 
@@ -22,7 +22,7 @@ self.addEventListener("activate", function(e){
 });
 
 function propia(u){ return u.origin === self.location.origin; }
-function archivo(u){ return propia(u) && (u.pathname.indexOf("/assets/") === 0 || /\.(png|svg|css|js|webmanifest)$/.test(u.pathname)); }
+function archivo(u){ return propia(u) && (u.pathname.indexOf("/assets/") === 0 || /\.(png|svg|css|js|woff2|webmanifest)$/.test(u.pathname)); }
 function buena(r){ return r && r.ok && !r.redirected && r.type !== "opaque"; }
 
 function guardarPagina(c, u, r){ return buena(r) ? c.put(u.origin + u.pathname, r) : Promise.resolve(); }
@@ -40,7 +40,7 @@ function pedir(url){ return url === CDN ? fetch(url, { mode: "cors", credentials
 function sinConexion(u){
   var en = u.pathname.indexOf("/en/") === 0;
   var h = '<!DOCTYPE html><html lang="' + (en ? "en" : "es") + '"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>' +
-    (en ? "No connection" : "Sin conexión") + ' | Tu Tabla Periódica</title><style>body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#070d19;color:#f1f5f9;font-family:system-ui,"Segoe UI",Roboto,Arial,sans-serif;text-align:center;line-height:1.6}div{max-width:420px;padding:24px}a,button{display:inline-block;margin:6px;padding:11px 18px;border-radius:12px;border:1px solid #38bdf8;background:none;color:#f1f5f9;font:inherit;font-weight:700;text-decoration:none;cursor:pointer}</style></head><body><div><h1>' +
+    (en ? "No connection" : "Sin conexión") + ' | Tu Tabla Periódica</title><style>body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#fff;color:#17212e;font-family:system-ui,"Segoe UI",Roboto,Arial,sans-serif;text-align:center;line-height:1.6}div{max-width:420px;padding:24px}a,button{display:inline-block;margin:6px;padding:11px 18px;border-radius:3px;border:1px solid #0b5cad;background:none;color:#0b5cad;font:inherit;font-weight:700;text-decoration:none;cursor:pointer}</style></head><body><div><h1>' +
     (en ? "You are offline" : "Estás sin conexión") + '</h1><p>' +
     (en ? "This page has not been saved on your device yet. Open it once with internet and it will work offline." : "Esta página todavía no está guardada en tu dispositivo. Ábrela una vez con internet y después funcionará sin conexión.") +
     '</p><button onclick="location.reload()">' + (en ? "Try again" : "Reintentar") + '</button><a href="' + (en ? "/en/" : "/") + '">' + (en ? "Go to the periodic table" : "Ir a la tabla periódica") + '</a></div></body></html>';

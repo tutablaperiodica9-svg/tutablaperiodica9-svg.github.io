@@ -252,7 +252,7 @@ function comprobarQ(){
   if (falta && !mal.length){ E.nota = "¡Bien! Completa lo que falta."; pinta(); return; }
   E.int++;
   if (!E.cont){ E.cont = true; E.tot++; if (!mal.length) E.ok++; apunta(f, !mal.length); evento("cuanticos-comprobar"); }
-  if (!mal.length){ E.fin = true; E.nota = E.int === 1 ? "¡Correcto! 🎉" : "¡Ahora sí! Bien corregido."; }
+  if (!mal.length){ E.fin = true; E.nota = E.int === 1 ? "¡Correcto!" : "¡Ahora sí! Bien corregido."; }
   else if (E.int >= 3){ E.fin = true; E.nota = "Este era difícil. Así se hace:"; }
   else { E.nota = "Casi. Corrige lo que está en rojo y vuelve a comprobar:"; E.pis = mal.map(function(i){ return "<b>" + f.c[i].et + ":</b> " + f.c[i].pi(E.v["q" + i]).replace(/mℓ/g, EM).replace(/mₛ/g, ES); }); }
   pinta();
@@ -281,17 +281,17 @@ css.textContent =
   ".ttpc{--c1:var(--bg-card,var(--card));--c2:var(--bg-card-2,var(--card2));--in:var(--bg-input,var(--bg));--mu:var(--text-muted,var(--muted));--okc:var(--ok,#22c55e);--erc:var(--err,#ef4444);color:var(--text)}" +
   "@media (prefers-color-scheme:light){.ttpc{--okc:var(--ok,#15803d);--erc:var(--err,#b91c1c)}}" +
   ".ttpc *{box-sizing:border-box}.ttpc-niv,.ttpc-act,.ttpc-tec{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0;align-items:center}" +
-  ".ttpc button{font:inherit;font-weight:700;font-size:.9rem;min-height:40px;padding:8px 15px;border-radius:10px;border:1px solid var(--border);background:var(--c2);color:var(--text);cursor:pointer}" +
+  ".ttpc button{font:inherit;font-weight:700;font-size:.9rem;min-height:40px;padding:8px 15px;border-radius:3px;border:1px solid var(--border);background:var(--c2);color:var(--text);cursor:pointer}" +
   ".ttpc button:hover{border-color:var(--accent)}.ttpc button:focus-visible,.ttpc input:focus-visible{outline:2px solid var(--accent);outline-offset:1px}" +
-  ".ttpc .ttpc-niv button{border-radius:999px;font-size:.85rem}.ttpc .ttpc-niv button[aria-pressed=true]{background:linear-gradient(90deg,#22d3ee,#a78bfa);color:#06122b;border-color:transparent}" +
-  ".ttpc .ttpc-ok{background:linear-gradient(135deg,#15803d,#047857);color:#fff;border-color:transparent}.ttpc .ttpc-new{background:linear-gradient(135deg,#0369a1,#4f46e5);color:#fff;border-color:transparent}" +
+  ".ttpc .ttpc-niv button{border-radius:3px;font-size:.85rem}.ttpc .ttpc-niv button[aria-pressed=true]{background:var(--sel);color:var(--selt);border-color:transparent}" +
+  ".ttpc .ttpc-ok{background:var(--pri);color:#fff;border-color:transparent}.ttpc .ttpc-new{background:var(--pri);color:#fff;border-color:transparent}" +
   ".ttpc-d{color:var(--mu);font-size:.9rem;margin:6px 0}.ttpc-sc{margin-left:auto;color:var(--mu);font-size:.9rem}" +
-  ".ttpc-q{border:1px solid var(--border);border-radius:12px;background:var(--c1);padding:14px 16px}.ttpc-e{font-size:1.15rem;margin:0 0 12px}.ttpc-e b{font-size:1.5rem}" +
-  ".ttpc label{display:block;font-weight:700;font-size:.9rem;margin-bottom:4px}.ttpc input{height:44px;font:inherit;font-size:17px;border-radius:8px;border:1px solid var(--mu);background:var(--in);color:var(--text);padding:4px 10px;width:100%}" +
+  ".ttpc-q{border:1px solid var(--border);border-radius:3px;background:var(--c1);padding:14px 16px}.ttpc-e{font-size:1.15rem;margin:0 0 12px}.ttpc-e b{font-size:1.5rem}" +
+  ".ttpc label{display:block;font-weight:700;font-size:.9rem;margin-bottom:4px}.ttpc input{height:44px;font:inherit;font-size:17px;border-radius:3px;border:1px solid var(--mu);background:var(--in);color:var(--text);padding:4px 10px;width:100%}" +
   ".ttpc-v{min-height:1.7em;font-size:1.15rem;font-weight:700;margin:6px 0 0;color:var(--accent);overflow-wrap:anywhere}.ttpc .ttpc-tec{gap:6px;margin:8px 0 0}.ttpc .ttpc-tec button{min-height:38px;min-width:42px;padding:6px 8px;font-size:.88rem}" +
   ".ttpc-c{display:flex;flex-wrap:wrap;gap:14px;margin-top:14px;align-items:flex-end}.ttpc-c>div{flex:0 1 170px}.ttpc-c>div.ttpc-cj{flex:1 1 100%}.ttpc input.b{border:2px solid var(--okc)}.ttpc input.m{border:2px solid var(--erc)}" +
   ".ttpc-o{display:flex;gap:0;align-items:center}.ttpc .ttpc-o button{width:48px;height:48px;padding:0;border-radius:0;margin-left:-1px;border:1px solid var(--mu);background:var(--in);font-size:1.25rem;letter-spacing:-2px}.ttpc-o b{margin-right:10px;font-size:1.1rem}.ttpc .ttpc-o.b button{border-color:var(--okc)}.ttpc .ttpc-o.m button{border-color:var(--erc)}" +
-  ".ttpc-fb{margin-top:12px}.ttpc-fb p{margin:0 0 8px;font-weight:700}.ttpc-fb ul{margin:0;padding:0;list-style:none}.ttpc-fb li{border-left:3px solid var(--erc);background:var(--c2);padding:8px 12px;border-radius:0 8px 8px 0;margin:6px 0;line-height:1.55;font-size:.95rem}.ttpc-fb li.s{border-left-color:var(--okc);overflow-wrap:anywhere}" +
+  ".ttpc-fb{margin-top:12px}.ttpc-fb p{margin:0 0 8px;font-weight:700}.ttpc-fb ul{margin:0;padding:0;list-style:none}.ttpc-fb li{border-left:3px solid var(--erc);background:var(--c2);padding:8px 12px;border-radius:0;margin:6px 0;line-height:1.55;font-size:.95rem}.ttpc-fb li.s{border-left-color:var(--okc);overflow-wrap:anywhere}" +
   ".ttpc-op{display:flex;flex-wrap:wrap;gap:8px}.ttpc-l{font-weight:700;font-size:.9rem;margin-bottom:6px}.ttpc .ttpc-op button[aria-pressed=true]{border:2px solid var(--accent)}.ttpc .ttpc-op button.b{border:2px solid var(--okc)}.ttpc .ttpc-op button.m{border:2px solid var(--erc)}.ttpc-e.q{line-height:1.6}.ttpc-e.q b{font-size:1.25rem}.ttpc-print li{margin:0 0 6pt;color:#000;break-inside:avoid}.ttpc-print .hueco li{padding-bottom:34pt}" +
   "@media (max-width:640px){.ttpc-c>div{flex:1 1 42%}.ttpc-act button{flex:1 1 40%}.ttpc-sc{flex:1 1 100%;margin:0}.ttpc-q{padding:12px}}" +
   ".ttpc-print{display:none}@media print{body.ttpc-imp{background:#fff!important}body.ttpc-imp>*:not(.ttpc-print){display:none!important}body.ttpc-imp:before,body.ttpc-imp:after{display:none!important}" +
@@ -328,7 +328,7 @@ function pinta(){
     '<p class="ttpc-d">' + (f.cu ? QD[E.niv] : NIV[E.niv].d) + "</p>" + (E.niv > 1 && !NIV[E.niv].q ? '<div class="ttpc-niv" role="group" aria-label="Tipo de ejercicio">' + ["Configuración", "Números cuánticos"].map(function(t, i){ return '<button type="button" data-modo="' + i + '" aria-pressed="' + (i === E.modo) + '">' + t + "</button>"; }).join("") + "</div>" : "") +
     (f.cu ? '<div class="ttpc-q"><p class="ttpc-e q">' + f.e + '</p><div class="ttpc-c">' + f.c.map(function(_, i){ return campoQ(f, i); }).join("") + "</div></div>" : '<div class="ttpc-q"><p class="ttpc-e">' + enunciado(f) + "</p>" + (f.inv ? "" : campo("cfg")) + '<div class="ttpc-c">' + otros.map(campo).join("") + "</div></div>") +
     '<div class="ttpc-act">' + (E.fin ? '<button type="button" class="ttpc-new" data-a="new">Siguiente</button>' : '<button type="button" class="ttpc-ok" data-a="ok">Comprobar</button><button type="button" data-a="ver">Ver solución</button><button type="button" data-a="new">' + (f.cu ? "Otro" : "Otra") + "</button>") +
-    '<button type="button" data-a="imp">🖨️ Ficha para imprimir</button><span class="ttpc-sc">A la primera: <b>' + E.ok + "</b> de " + E.tot + "</span></div>" +
+    '<button type="button" data-a="imp">Ficha para imprimir</button><span class="ttpc-sc">A la primera: <b>' + E.ok + "</b> de " + E.tot + "</span></div>" +
     '<div class="ttpc-fb" aria-live="polite">' + (E.nota ? "<p>" + E.nota + "</p>" : "") + (E.pis.length || E.fin ? "<ul>" + E.pis.map(function(p){ return "<li>" + p + "</li>"; }).join("") + (E.fin ? '<li class="s">' + (f.cu ? f.s : solucion(f)) + "</li>" : "") + "</ul>" : "") + "</div>";
 }
 function recoge(){ caja.querySelectorAll("input[data-k]").forEach(function(x){ E.v[x.dataset.k] = x.value; }); }
@@ -342,7 +342,7 @@ function comprobar(){
   if (falta.length && !mal.length){ E.nota = "¡Bien! Te falta: " + falta.map(function(k){ return ETQ[k].toLowerCase(); }).join(", ") + "."; pinta(); return; }
   E.int++;
   if (!E.cont){ E.cont = true; E.tot++; if (!mal.length) E.ok++; apunta(f, !mal.length); evento("configuracion-comprobar"); }
-  if (!mal.length){ E.fin = true; E.nota = E.int === 1 ? "¡Correcto! 🎉" : "¡Ahora sí! Bien corregido."; }
+  if (!mal.length){ E.fin = true; E.nota = E.int === 1 ? "¡Correcto!" : "¡Ahora sí! Bien corregido."; }
   else if (E.int >= 3){ E.fin = true; E.nota = "Esta era difícil. Así se hace:"; }
   else { E.nota = "Casi. Corrige lo que está en rojo y vuelve a comprobar:"; E.pis = mal.map(function(k){ return "<b>" + (k === "caja" ? "Orbitales " + f.r.sub : ETQ[k]) + ":</b> " + esc(pista(f, k, k === "caja" ? E.v.caja : E.v[k])); }); }
   pinta();

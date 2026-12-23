@@ -3,7 +3,7 @@
 "use strict";
 var EN = (document.documentElement.lang || "es").slice(0,2) === "en";
 var T = EN ? {
-  btn: "🔁 Review my mistakes", title: "Review my mistakes", inorg: "Inorganic", org: "Organic",
+  btn: "Review my mistakes", title: "Review my mistakes", inorg: "Inorganic", org: "Organic",
   f2n: "Formula → Name", n2f: "Name → Formula", askName: "Write the name:", askForm: "Write the formula:",
   check: "Check", sol: "Show solution", next: "Next", close: "Close", ph: "Your answer…",
   ok: "Correct! Next review in {d}.", okDone: "Correct! You've mastered this one: it leaves your list.",
@@ -15,7 +15,7 @@ var T = EN ? {
   infoLocal: "Saved on this device only.", infoAcc: "Saved in your account: you have it on all your devices.", infoCta: "Create a free account to have it on all your devices",
   prog: "{i} of {t}", nudge: "You're doing great! Create a free account so you don't lose your progress.", nudgeBtn: "Create account", later: "Later"
 } : {
-  btn: "🔁 Repasar mis fallos", title: "Repasar mis fallos", inorg: "Inorgánica", org: "Orgánica",
+  btn: "Repasar mis fallos", title: "Repasar mis fallos", inorg: "Inorgánica", org: "Orgánica",
   f2n: "Fórmula → Nombre", n2f: "Nombre → Fórmula", askName: "Escribe el nombre:", askForm: "Escribe la fórmula:",
   check: "Comprobar", sol: "Ver solución", next: "Siguiente", close: "Cerrar", ph: "Tu respuesta…",
   ok: "¡Correcto! Volverá a salir dentro de {d}.", okDone: "¡Correcto! Este ya lo dominas: sale de tu lista.",
@@ -119,7 +119,7 @@ if (oIn){ oIn.addEventListener("keydown", function(e){ if (e.key === "Enter") gr
 /* ---------- estilos ---------- */
 var css = document.createElement("style");
 css.textContent =
-  ".ttpf-btn .ttpf-n{display:inline-block;min-width:1.4em;padding:0 5px;margin-left:4px;border-radius:999px;background:#f97316;color:#fff;font-size:.8em;font-weight:700}" +
+  ".ttpf-btn .ttpf-n{display:inline-block;min-width:1.4em;padding:0 5px;margin-left:4px;border-radius:3px;background:#f97316;color:#fff;font-size:.8em;font-weight:700}" +
   ".ttpf-ov{position:fixed;inset:0;z-index:9600;background:rgba(2,6,23,.7);display:flex;align-items:center;justify-content:center;padding:14px}" +
   ".ttpf-box{width:100%;max-width:560px;background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow);padding:16px;color:var(--text)}" +
   ".ttpf-top{display:flex;justify-content:space-between;align-items:center;gap:10px}.ttpf-top h2{margin:0;font-size:1.1rem}" +
@@ -128,7 +128,7 @@ css.textContent =
   ".ttpf-p{font-size:1.5rem;font-weight:700;margin:6px 0 10px;word-break:break-word}" +
   ".ttpf-in{width:100%;box-sizing:border-box}.ttpf-act{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;justify-content:flex-end}" +
   ".ttpf-fb{margin-top:10px}.ttpf-info{font-size:.8rem;color:var(--text-muted);margin-top:12px}" +
-  ".ttpf-nudge{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:9500;max-width:min(92vw,440px);background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);box-shadow:0 10px 40px rgba(0,0,0,.55);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);padding:12px 14px;color:var(--text);display:flex;gap:10px;align-items:center;flex-wrap:wrap}" +
+  ".ttpf-nudge{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:9500;max-width:min(92vw,440px);background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);box-shadow:0 10px 40px rgba(0,0,0,.55);padding:12px 14px;color:var(--text);display:flex;gap:10px;align-items:center;flex-wrap:wrap}" +
   ".ttpf-nudge div{flex:1 1 100%;font-size:.92rem}.ttpf-nudge .btn{flex:1}" +
   "@media (max-width:640px){.ttpf-nudge{left:10px;right:10px;transform:none;max-width:none;bottom:70px}.ttpf-ov{padding:0;align-items:stretch}.ttpf-box{border-radius:0}.ttpf-p{font-size:1.3rem}}";
 document.head.appendChild(css);
@@ -206,7 +206,7 @@ function openReview(){
       } else {
         var why = "";
         try { if (it.k === "i" && window.TTP_why){ why = it.d === "f2n" ? window.TTP_why.name(v, it.f, it.nm || []) : window.TTP_why.formula(v, it.f, it.nm || [], it.x || ""); } } catch(e){}
-        fb.innerHTML = '<div class="result-box err">' + (why ? '<div class="ttp-why">🔎 ' + why + '</div>' : '') + '<strong>' + esc(T.bad) + '</strong> ' + esc(it.s) + '</div>';
+        fb.innerHTML = '<div class="result-box err">' + (why ? '<div class="ttp-why">' + why + '</div>' : '') + '<strong>' + esc(T.bad) + '</strong> ' + esc(it.s) + '</div>';
         finish(false);
       }
     }

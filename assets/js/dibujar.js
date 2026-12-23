@@ -7,7 +7,7 @@
   var EN = (document.documentElement.lang || "es").slice(0,2) === "en";
   var OCL_URL = "https://cdn.jsdelivr.net/npm/openchemlib@9.26.0/dist/openchemlib.js";
   var T = EN ? {
-    btn: "✏️ Draw the molecule", title: "Draw:", check: "Check", clear: "Clear", close: "Close",
+    btn: "Draw the molecule", title: "Draw:", check: "Check", clear: "Clear", close: "Close",
     loading: "Loading the editor…", loadErr: "The editor could not be loaded. Check your connection and try again.",
     help: "Use the left toolbar: bonds, benzene ring, and atoms (O, N, Cl…). You don't need to draw the H atoms.",
     empty: "Draw the molecule first.", pieces: "You drew separate pieces: join all the atoms into one molecule.",
@@ -17,7 +17,7 @@
     hDiff: "Check the double/triple bonds and the rings: the number of hydrogens doesn't match.",
     iso: "The atoms are right, but they are arranged differently: check the positions (locants)."
   } : {
-    btn: "✏️ Dibujar la molécula", title: "Dibuja:", check: "Comprobar", clear: "Borrar", close: "Cerrar",
+    btn: "Dibujar la molécula", title: "Dibuja:", check: "Comprobar", clear: "Borrar", close: "Cerrar",
     loading: "Cargando el editor…", loadErr: "No se ha podido cargar el editor. Revisa la conexión y vuelve a intentarlo.",
     help: "Usa la barra de la izquierda: enlaces, anillo de benceno y átomos (O, N, Cl…). No hace falta dibujar los H.",
     empty: "Primero dibuja la molécula.", pieces: "Has dibujado piezas sueltas: une todos los átomos en una sola molécula.",
