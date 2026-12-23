@@ -5,7 +5,7 @@
    Para vaciar todas las copias guardadas, cambia el número de CACHE. */
 "use strict";
 var CACHE = "ttp-1";
-var BASE = ["/manifest.webmanifest", "/assets/temas.css", "/favicon.svg", "/favicon-32.png", "/icon-192.png"];
+var BASE = ["/manifest.webmanifest", "/assets/temas.css?v=2", "/assets/js/tema.js?v=1", "/favicon.svg", "/favicon-32.png", "/icon-192.png"];
 var CDN = "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2";
 var ESPERA = 4000; /* ms que se espera a internet si ya hay copia de la página */
 

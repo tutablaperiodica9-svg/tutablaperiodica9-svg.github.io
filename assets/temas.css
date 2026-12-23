@@ -1,5 +1,6 @@
-:root{--bg:#070d19;--card:#0e1729;--card2:#13203a;--border:rgba(148,163,184,.2);--text:#f1f5f9;--muted:#94a3b8;--accent:#38bdf8;--accent2:#d946ef}
-@media (prefers-color-scheme:light){:root{--bg:#eef2fb;--card:#fff;--card2:#eef2ff;--border:rgba(71,85,105,.22);--text:#0f172a;--muted:#475569;--accent:#0e7490;--accent2:#c026d3}}
+:root{--bg:#070d19;--card:#0e1729;--card2:#13203a;--border:rgba(148,163,184,.2);--text:#f1f5f9;--muted:#94a3b8;--accent:#38bdf8;--accent2:#d946ef;--ok:#22c55e;--err:#ef4444;--ej:#fbbf24;--ej2:rgba(251,191,36,.17);--mk:rgba(250,204,21,.27);--esq2:rgba(56,189,248,.16)}
+:root[data-theme=light]{--bg:#eef2fb;--card:#fff;--card2:#eef2ff;--border:rgba(71,85,105,.22);--text:#0f172a;--muted:#475569;--accent:#0e7490;--accent2:#c026d3;--ok:#15803d;--err:#b91c1c;--ej:#f59e0b;--ej2:#fff0c9;--mk:#fde68a;--esq2:rgba(14,116,144,.14)}
+@media (prefers-color-scheme:light){:root:not([data-theme]){--bg:#eef2fb;--card:#fff;--card2:#eef2ff;--border:rgba(71,85,105,.22);--text:#0f172a;--muted:#475569;--accent:#0e7490;--accent2:#c026d3;--ok:#15803d;--err:#b91c1c;--ej:#f59e0b;--ej2:#fff0c9;--mk:#fde68a;--esq2:rgba(14,116,144,.14)}}
 *{box-sizing:border-box}
 body{margin:0;font-family:system-ui,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
 a{color:var(--accent)}
@@ -27,3 +28,29 @@ details{background:var(--card);border:1px solid var(--border);border-radius:10px
 summary{cursor:pointer;font-weight:700}
 footer{margin-top:30px;padding:16px 0;border-top:1px solid var(--border);font-size:.85rem;color:var(--muted)}
 .top nav a.lang{border-style:dashed;font-weight:700}
+.top nav button.tema{font:inherit;font-size:.85rem;font-weight:700;padding:4px 12px;border:1px solid var(--accent);border-radius:999px;background:var(--card2);color:var(--text);cursor:pointer}
+.top nav button.tema:hover{background:var(--card)}
+.top nav button.tema:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+/* ejemplos, esquemas, pasos y errores */
+.ej{background:linear-gradient(135deg,var(--ej2),var(--card) 60%);border:2px solid var(--ej);border-left-width:8px;border-radius:14px;padding:12px 18px;margin:18px 0;box-shadow:0 6px 18px rgba(2,6,23,.16)}
+.ej h3{margin:4px 0 8px;font-size:1.15rem}
+.ej h3::before,details.ej>summary::before{content:"✏️ Ejemplo";display:inline-block;background:var(--ej);color:#1f1300;font-size:.74rem;font-weight:800;letter-spacing:.04em;text-transform:uppercase;border-radius:999px;padding:3px 11px;margin-right:9px;vertical-align:2px}
+details.ej>summary::before{content:"✏️ Resuelto"}
+html[lang=en] .ej h3::before{content:"✏️ Example"}
+html[lang=en] .esq::before{content:"📌 Key diagram"}
+html[lang=en] details.ej>summary::before{content:"✏️ Solved"}
+details.ej{padding:10px 14px;margin:10px 0}
+details.ej>summary{line-height:1.7}
+.ej b,.ej strong{background:var(--mk);border-radius:5px;padding:1px 5px}
+details.ej>summary b,details.ej>summary strong{background:none;padding:0}
+.esq{border:3px solid var(--accent);border-radius:16px;background:var(--card);padding:14px 16px;margin:22px 0;box-shadow:0 0 0 6px var(--esq2)}
+.esq::before{content:"📌 Esquema para repasar";display:table;background:var(--accent);color:var(--bg);font-weight:800;font-size:.82rem;letter-spacing:.03em;text-transform:uppercase;border-radius:999px;padding:4px 14px;margin:0 0 12px}
+.esq.tbl{overflow-x:auto}
+main ol{list-style:none;counter-reset:p;padding-left:0}
+main ol>li{counter-increment:p;position:relative;padding:3px 0 3px 42px;margin:8px 0;min-height:32px}
+main ol>li::before{content:counter(p);position:absolute;left:0;top:1px;width:29px;height:29px;border-radius:50%;background:linear-gradient(135deg,#0369a1,#7c3aed);color:#fff;font-weight:800;font-size:.95rem;display:flex;align-items:center;justify-content:center}
+.ojo{list-style:none;padding:10px 16px;border:2px solid var(--err);border-left-width:8px;border-radius:14px;background:var(--card)}
+.ojo>li{position:relative;padding-left:30px;margin:10px 0}
+.ojo>li::before{content:"⚠️";position:absolute;left:0}
+@media (max-width:640px){.ej,.esq{padding:10px 12px}}
+@media print{.ej,.esq,.ojo{box-shadow:none;break-inside:avoid}}

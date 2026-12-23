@@ -18,7 +18,8 @@
 <meta property="og:description" content="Calcula protones, neutrones, electrones, número atómico y número másico de átomos e iones. Tabla interactiva con corrección explicada, ejemplos resueltos y ficha para imprimir (ESO)." />
 <meta property="og:image" content="https://tutablaperiodica.com/og-image.png" />
 <meta name="twitter:card" content="summary_large_image" />
-<link rel="stylesheet" href="/assets/temas.css" />
+<script src="/assets/js/tema.js?v=1"></script>
+<link rel="stylesheet" href="/assets/temas.css?v=2" />
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":["WebPage","LearningResource"],"@id":"https://tutablaperiodica.com/protones-neutrones-electrones/","url":"https://tutablaperiodica.com/protones-neutrones-electrones/","name":"Protones, neutrones y electrones: ejercicios con tabla","description":"Calcula protones, neutrones, electrones, número atómico y número másico de átomos e iones. Tabla interactiva con corrección explicada, ejemplos resueltos y ficha para imprimir (ESO).","inLanguage":"es","learningResourceType":["Exercise","Interactive resource"],"educationalLevel":["2º ESO","3º ESO","4º ESO","Bachillerato"],"teaches":["Número atómico","Número másico","Protones, neutrones y electrones","Iones","Isótopos"],"isPartOf":{"@id":"https://tutablaperiodica.com/#web"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://tutablaperiodica.com/"},{"@type":"ListItem","position":2,"name":"Protones, neutrones y electrones","item":"https://tutablaperiodica.com/protones-neutrones-electrones/"}]}]}</script>
 <script data-goatcounter="https://tutablaperiodica.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </head>
@@ -47,31 +48,38 @@
 <p>Un isótopo se escribe con A arriba y Z abajo a la izquierda del símbolo, por ejemplo <span class="f">²³₁₁Na</span>, o con el nombre y el número másico: sodio-23.</p>
 
 <h2>Ejemplos resueltos paso a paso</h2>
+<div class="ej">
 <h3>1. Átomo neutro: sodio con Z = 11 y A = 23</h3>
 <ol>
 <li>Protones = Z = <b>11</b>.</li>
 <li>Neutrones = A − Z = 23 − 11 = <b>12</b>.</li>
 <li>Es neutro, así que electrones = protones = <b>11</b>.</li>
 </ol>
+</div>
+<div class="ej">
 <h3>2. Catión: Fe³⁺ con A = 56</h3>
 <ol>
 <li>En la tabla periódica, el hierro es el número 26: protones = <b>26</b>.</li>
 <li>Neutrones = 56 − 26 = <b>30</b>.</li>
 <li>La carga +3 indica que ha <b>perdido</b> 3 electrones: 26 − 3 = <b>23</b>.</li>
 </ol>
+</div>
+<div class="ej">
 <h3>3. Anión: S²⁻ con A = 32</h3>
 <ol>
 <li>El azufre es el número 16: protones = <b>16</b>.</li>
 <li>Neutrones = 32 − 16 = <b>16</b>.</li>
 <li>La carga −2 indica que ha <b>ganado</b> 2 electrones: 16 + 2 = <b>18</b>.</li>
 </ol>
+</div>
+<div class="ej">
 <h3>4. Al revés: ¿qué ion tiene 17 protones, 18 neutrones y 18 electrones?</h3>
 <ol>
 <li>Z = 17, así que el elemento es el <b>cloro</b>.</li>
 <li>A = 17 + 18 = <b>35</b>.</li>
 <li>Carga = 17 − 18 = −1. Es el ion cloruro, <b>Cl⁻</b>.</li>
 </ol>
-
+</div>
 <h2>Tabla resuelta de átomos e iones</h2>
 <p>Los más habituales en los ejercicios de ESO y Bachillerato:</p>
 <div class="tbl"><table>
@@ -105,7 +113,7 @@
 <p>Los <b>isótopos</b> son átomos del mismo elemento con distinto número de neutrones. El carbono-12 tiene 6 neutrones y el carbono-14 tiene 8, pero los dos tienen 6 protones. Por eso ocupan el mismo lugar en la tabla periódica y se comportan casi igual en las reacciones químicas.</p>
 
 <h2>Errores más frecuentes</h2>
-<ul>
+<ul class="ojo">
 <li><b>Sumar los electrones en A.</b> El número másico solo cuenta protones y neutrones, porque la masa del electrón es muy pequeña.</li>
 <li><b>Aplicar la carga al revés.</b> Carga positiva significa que faltan electrones; negativa, que sobran.</li>
 <li><b>Cambiar los protones en un ion.</b> Al formarse un ion solo cambian los electrones.</li>

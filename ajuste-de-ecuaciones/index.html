@@ -21,7 +21,8 @@
 <meta property="og:description" content="Ajusta ecuaciones químicas online: 200 reacciones de 2º y 3º ESO a Bachillerato (también redox en forma iónica), con pistas, solución y los métodos de tanteo, algebraico e ion-electrón." />
 <meta property="og:image" content="https://tutablaperiodica.com/og-image.png" />
 <meta name="twitter:card" content="summary_large_image" />
-<link rel="stylesheet" href="/assets/temas.css" />
+<script src="/assets/js/tema.js?v=1"></script>
+<link rel="stylesheet" href="/assets/temas.css?v=2" />
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":["WebPage","LearningResource"],"@id":"https://tutablaperiodica.com/ajuste-de-ecuaciones/","url":"https://tutablaperiodica.com/ajuste-de-ecuaciones/","name":"Ajuste de ecuaciones químicas: ejercicios por niveles","description":"Ajusta ecuaciones químicas online: 200 reacciones de 2º y 3º ESO a Bachillerato (también redox en forma iónica), con pistas, solución y los métodos de tanteo, algebraico e ion-electrón.","inLanguage":"es","educationalLevel":["ESO","Bachillerato","Universidad"],"isPartOf":{"@id":"https://tutablaperiodica.com/#web"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://tutablaperiodica.com/"},{"@type":"ListItem","position":2,"name":"Ajuste de ecuaciones químicas","item":"https://tutablaperiodica.com/ajuste-de-ecuaciones/"}]}]}</script>
 <script data-goatcounter="https://tutablaperiodica.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </head>
@@ -48,6 +49,7 @@
 <li>Comprueba átomo a átomo.</li>
 </ol>
 <h2>Ejemplo resuelto: combustión del propano</h2>
+<div class="ej">
 <p><span class="f">C₃H₈ + O₂ → CO₂ + H₂O</span></p>
 <ol>
 <li>Carbono: 3 a la izquierda → <span class="f">3 CO₂</span>.</li>
@@ -55,31 +57,33 @@
 <li>Oxígeno a la derecha: 3·2 + 4·1 = 10 → <span class="f">5 O₂</span>.</li>
 </ol>
 <p><b>Resultado:</b> <span class="f">C₃H₈ + 5 O₂ → 3 CO₂ + 4 H₂O</span>.</p>
+</div>
 <h2>Método algebraico</h2>
 <p>Asigna una letra a cada coeficiente (a C₃H₈ + b O₂ → c CO₂ + d H₂O) y plantea una ecuación por elemento: C: 3a = c · H: 8a = 2d · O: 2b = 2c + d. Con a = 1 se obtiene c = 3, d = 4 y b = 5.</p>
 <h2>Más ejemplos</h2>
-<details><summary><span class="f">Fe + O₂ → Fe₂O₃</span></summary><p><span class="f">4 Fe + 3 O₂ → 2 Fe₂O₃</span></p></details>
-<details><summary><span class="f">Al + HCl → AlCl₃ + H₂</span></summary><p><span class="f">2 Al + 6 HCl → 2 AlCl₃ + 3 H₂</span></p></details>
-<details><summary><span class="f">C₂H₆ + O₂ → CO₂ + H₂O</span></summary><p><span class="f">2 C₂H₆ + 7 O₂ → 4 CO₂ + 6 H₂O</span></p></details>
+<details class="ej"><summary><span class="f">Fe + O₂ → Fe₂O₃</span></summary><p><span class="f">4 Fe + 3 O₂ → 2 Fe₂O₃</span></p></details>
+<details class="ej"><summary><span class="f">Al + HCl → AlCl₃ + H₂</span></summary><p><span class="f">2 Al + 6 HCl → 2 AlCl₃ + 3 H₂</span></p></details>
+<details class="ej"><summary><span class="f">C₂H₆ + O₂ → CO₂ + H₂O</span></summary><p><span class="f">2 C₂H₆ + 7 O₂ → 4 CO₂ + 6 H₂O</span></p></details>
 <h2>Reacciones redox en forma iónica (método del ion-electrón)</h2>
 <p>En las ecuaciones iónicas, además de los átomos, la <b>carga eléctrica total</b> tiene que ser igual a ambos lados. En medio ácido se ajusta el O con H₂O y el H con H⁺; en medio básico se usan OH⁻ y H₂O.</p>
 <details><summary><span class="f">MnO₄⁻ + Fe²⁺ + H⁺ → Mn²⁺ + Fe³⁺ + H₂O</span></summary><p><span class="f">MnO₄⁻ + 5 Fe²⁺ + 8 H⁺ → Mn²⁺ + 5 Fe³⁺ + 4 H₂O</span> · carga: +17 = +17.</p></details>
 <details><summary><span class="f">Cr₂O₇²⁻ + I⁻ + H⁺ → Cr³⁺ + I₂ + H₂O</span></summary><p><span class="f">Cr₂O₇²⁻ + 6 I⁻ + 14 H⁺ → 2 Cr³⁺ + 3 I₂ + 7 H₂O</span> · carga: +6 = +6.</p></details>
 <h2>Ecuaciones resueltas, de fácil a difícil</h2>
 <h3>Nivel ESO</h3>
-<details><summary><span class="f">H₂ + O₂ → H₂O</span></summary><p><span class="f">2 H₂ + O₂ → 2 H₂O</span>. Hay 2 O a la izquierda, así que hacen falta 2 H₂O; y entonces 4 H → 2 H₂.</p></details>
-<details><summary><span class="f">N₂ + H₂ → NH₃</span></summary><p><span class="f">N₂ + 3 H₂ → 2 NH₃</span> (síntesis del amoniaco). 2 N → 2 NH₃, que tienen 6 H → 3 H₂.</p></details>
-<details><summary><span class="f">CH₄ + O₂ → CO₂ + H₂O</span></summary><p><span class="f">CH₄ + 2 O₂ → CO₂ + 2 H₂O</span>. C: 1 = 1. H: 4 → 2 H₂O. O: 2 + 2 = 4 → 2 O₂.</p></details>
-<details><summary><span class="f">Al + O₂ → Al₂O₃</span></summary><p><span class="f">4 Al + 3 O₂ → 2 Al₂O₃</span>. El O pasa de 2 a 3: el mínimo común múltiplo es 6, así que 3 O₂ y 2 Al₂O₃; después, 4 Al.</p></details>
-<details><summary><span class="f">Na + H₂O → NaOH + H₂</span></summary><p><span class="f">2 Na + 2 H₂O → 2 NaOH + H₂</span>.</p></details>
+<details class="ej"><summary><span class="f">H₂ + O₂ → H₂O</span></summary><p><span class="f">2 H₂ + O₂ → 2 H₂O</span>. Hay 2 O a la izquierda, así que hacen falta 2 H₂O; y entonces 4 H → 2 H₂.</p></details>
+<details class="ej"><summary><span class="f">N₂ + H₂ → NH₃</span></summary><p><span class="f">N₂ + 3 H₂ → 2 NH₃</span> (síntesis del amoniaco). 2 N → 2 NH₃, que tienen 6 H → 3 H₂.</p></details>
+<details class="ej"><summary><span class="f">CH₄ + O₂ → CO₂ + H₂O</span></summary><p><span class="f">CH₄ + 2 O₂ → CO₂ + 2 H₂O</span>. C: 1 = 1. H: 4 → 2 H₂O. O: 2 + 2 = 4 → 2 O₂.</p></details>
+<details class="ej"><summary><span class="f">Al + O₂ → Al₂O₃</span></summary><p><span class="f">4 Al + 3 O₂ → 2 Al₂O₃</span>. El O pasa de 2 a 3: el mínimo común múltiplo es 6, así que 3 O₂ y 2 Al₂O₃; después, 4 Al.</p></details>
+<details class="ej"><summary><span class="f">Na + H₂O → NaOH + H₂</span></summary><p><span class="f">2 Na + 2 H₂O → 2 NaOH + H₂</span>.</p></details>
 <h3>Nivel 4º ESO y 1º Bachillerato</h3>
-<details><summary><span class="f">KClO₃ → KCl + O₂</span></summary><p><span class="f">2 KClO₃ → 2 KCl + 3 O₂</span>. 3 O a la izquierda y 2 a la derecha: mcm 6 → 2 KClO₃ y 3 O₂.</p></details>
-<details><summary><span class="f">Fe₂O₃ + CO → Fe + CO₂</span></summary><p><span class="f">Fe₂O₃ + 3 CO → 2 Fe + 3 CO₂</span> (reacción del alto horno).</p></details>
-<details><summary><span class="f">CaCO₃ + HCl → CaCl₂ + CO₂ + H₂O</span></summary><p><span class="f">CaCO₃ + 2 HCl → CaCl₂ + CO₂ + H₂O</span>.</p></details>
-<details><summary><span class="f">H₂SO₄ + NaOH → Na₂SO₄ + H₂O</span></summary><p><span class="f">H₂SO₄ + 2 NaOH → Na₂SO₄ + 2 H₂O</span> (neutralización).</p></details>
-<details><summary><span class="f">C₆H₁₂O₆ + O₂ → CO₂ + H₂O</span></summary><p><span class="f">C₆H₁₂O₆ + 6 O₂ → 6 CO₂ + 6 H₂O</span> (respiración celular). O: 6 + 12 = 18 = 12 + 6.</p></details>
-<details><summary><span class="f">Ca(OH)₂ + H₃PO₄ → Ca₃(PO₄)₂ + H₂O</span></summary><p><span class="f">3 Ca(OH)₂ + 2 H₃PO₄ → Ca₃(PO₄)₂ + 6 H₂O</span>. Primero Ca (3) y P (2); después H: 6 + 6 = 12 → 6 H₂O.</p></details>
-<details><summary><span class="f">C₈H₁₈ + O₂ → CO₂ + H₂O</span></summary><p><span class="f">2 C₈H₁₈ + 25 O₂ → 16 CO₂ + 18 H₂O</span>. Con 1 C₈H₁₈ salen 8 CO₂ y 9 H₂O, que necesitan 25/2 O₂; se multiplica todo por 2.</p></details>
+<details class="ej"><summary><span class="f">KClO₃ → KCl + O₂</span></summary><p><span class="f">2 KClO₃ → 2 KCl + 3 O₂</span>. 3 O a la izquierda y 2 a la derecha: mcm 6 → 2 KClO₃ y 3 O₂.</p></details>
+<details class="ej"><summary><span class="f">Fe₂O₃ + CO → Fe + CO₂</span></summary><p><span class="f">Fe₂O₃ + 3 CO → 2 Fe + 3 CO₂</span> (reacción del alto horno).</p></details>
+<details class="ej"><summary><span class="f">CaCO₃ + HCl → CaCl₂ + CO₂ + H₂O</span></summary><p><span class="f">CaCO₃ + 2 HCl → CaCl₂ + CO₂ + H₂O</span>.</p></details>
+<details class="ej"><summary><span class="f">H₂SO₄ + NaOH → Na₂SO₄ + H₂O</span></summary><p><span class="f">H₂SO₄ + 2 NaOH → Na₂SO₄ + 2 H₂O</span> (neutralización).</p></details>
+<details class="ej"><summary><span class="f">C₆H₁₂O₆ + O₂ → CO₂ + H₂O</span></summary><p><span class="f">C₆H₁₂O₆ + 6 O₂ → 6 CO₂ + 6 H₂O</span> (respiración celular). O: 6 + 12 = 18 = 12 + 6.</p></details>
+<details class="ej"><summary><span class="f">Ca(OH)₂ + H₃PO₄ → Ca₃(PO₄)₂ + H₂O</span></summary><p><span class="f">3 Ca(OH)₂ + 2 H₃PO₄ → Ca₃(PO₄)₂ + 6 H₂O</span>. Primero Ca (3) y P (2); después H: 6 + 6 = 12 → 6 H₂O.</p></details>
+<details class="ej"><summary><span class="f">C₈H₁₈ + O₂ → CO₂ + H₂O</span></summary><p><span class="f">2 C₈H₁₈ + 25 O₂ → 16 CO₂ + 18 H₂O</span>. Con 1 C₈H₁₈ salen 8 CO₂ y 9 H₂O, que necesitan 25/2 O₂; se multiplica todo por 2.</p></details>
+<div class="ej">
 <h3>Nivel 2º Bachillerato: redox por el método del ion-electrón</h3>
 <p><b>Ejemplo en medio ácido:</b> <span class="f">Cu + HNO₃ → Cu(NO₃)₂ + NO + H₂O</span></p>
 <ol>
@@ -97,6 +101,7 @@
 <li>Reducción × 2 y oxidación × 3: <span class="f">2 MnO₄⁻ + 6 I⁻ + 4 H₂O → 2 MnO₂ + 3 I₂ + 8 OH⁻</span></li>
 <li>Comprobación de la carga: −2 − 6 = −8 a la izquierda y −8 a la derecha.</li>
 </ol>
+</div>
 <h2>Cómo comprobar que una ecuación está bien ajustada</h2>
 <p>Haz una tabla con cada elemento y cuenta los átomos de cada lado, multiplicando el coeficiente por el subíndice (y por el número que hay fuera del paréntesis). Ejemplo con <span class="f">3 Ca(OH)₂ + 2 H₃PO₄ → Ca₃(PO₄)₂ + 6 H₂O</span>:</p>
 <div class="tbl"><table>

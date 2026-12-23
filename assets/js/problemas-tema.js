@@ -1,4 +1,4 @@
-/* Tu Tabla Periódica · Motor común de las páginas de problemas por temas (/estequiometria/…): enunciado, corrección, pista, solución y ficha para imprimir. */
+/* Tu Tabla Periódica · Motor común de las páginas de problemas por temas (/estequiometria/, /leyes-de-los-gases/…): enunciado, corrección, pista, solución y ficha para imprimir. */
 (function(){
 "use strict";
 var SUP = "⁰¹²³⁴⁵⁶⁷⁸⁹";
@@ -35,7 +35,7 @@ function iniciar(C){
   var el = document.getElementById(C.el); if (!el) return;
   var E = { niv: 0, tipo: "", ok: 0, tot: 0 }, H = location.hash.slice(1);
   C.niv.forEach(function(n, i){ if (n.h === H) E.niv = i; });
-  function bien(f, r){ return r.v.some(function(v){ return cerca(v, f.R, 0.02); }); }
+  function bien(f, r){ return r.v.some(function(v){ return f.tol ? Math.abs(v - f.R) <= f.tol : cerca(v, f.R, 0.02); }); }
   function diag(f, r){
     var i, m; for (i = 0; i < f.err.length; i++) if (!cerca(f.err[i][0], f.R, 0.03) && r.v.some(function(v){ return cerca(v, f.err[i][0], 0.012); })) return f.err[i][1];
     if (r.v.some(function(v){ return cerca(v, f.R, 0.06); })) return "Estás muy cerca: es cuestión de redondeo. No redondees los pasos intermedios.";
@@ -47,7 +47,7 @@ function iniciar(C){
   function apunta(ok){
     try { var a = JSON.parse(localStorage.getItem("ttp_local") || "[]"); if (!Array.isArray(a)) a = []; a.push({ m: "problemas", t: C.tema, n: C.niv[E.niv].n, a: ok, d: C.tit.toLowerCase() + ": " + E.f.det, c: Date.now() }); localStorage.setItem("ttp_local", JSON.stringify(a.slice(-300))); } catch(e){}
   }
-  function datos(f){ return '<p class="ttpq-eq">' + f.eq + "</p>" + (f.datos.length ? '<p class="ttpq-d">Datos: ' + f.datos.join(" · ") + "</p>" : ""); }
+  function datos(f){ return (f.eq ? '<p class="ttpq-eq">' + f.eq + "</p>" : "") + (f.datos.length ? '<p class="ttpq-d">Datos: ' + f.datos.join(" · ") + "</p>" : ""); }
   function grupo(l, k, et){ return '<div class="ttpq-g" role="group" aria-label="' + et + '">' + l.map(function(x){ return '<button type="button" data-' + k + '="' + x[0] + '" aria-pressed="' + (String(E[k]) === String(x[0])) + '">' + x[1] + "</button>"; }).join("") + "</div>"; }
   function cl(b){ return b === true ? ' class="b"' : b === false ? ' class="m"' : ""; }
   function pinta(){
@@ -71,7 +71,7 @@ function iniciar(C){
   }
   function imprimir(){
     var v = document.querySelector(".ttpq-print"), l = [], g = 0, d = document.createElement("div"), f; if (v) v.remove();
-    while (l.length < 8 && g++ < 300){ f = crear(); if (l.every(function(x){ return x.eq !== f.eq || g > 150 && x.q !== f.q; })) l.push(f); }
+    while (l.length < 8 && g++ < 300){ f = crear(); if (l.every(function(x){ return (x.eq || x.q) !== (f.eq || f.q) || g > 150 && x.q !== f.q; })) l.push(f); }
     d.className = "ttpq-print"; d.innerHTML = "<section><h1>" + C.tit + " · " + C.niv[E.niv].t + '</h1><p>Nombre: ______________________________ &nbsp; Curso: __________ &nbsp; Fecha: __________</p><ol class="h">' + l.map(function(f){ return "<li>" + f.q + (f.op ? " " + f.opq : "") + datos(f) + "</li>"; }).join("") + "</ol><p>tutablaperiodica.com/" + C.id + "</p></section><section><h1>Soluciones</h1><ol>" + l.map(function(f){ return "<li>" + f.sol + "</li>"; }).join("") + "</ol></section>";
     document.body.appendChild(d); document.body.classList.add("ttpq-imp"); evento(C.id + "-imprimir");
     function fin(){ document.body.classList.remove("ttpq-imp"); window.removeEventListener("afterprint", fin); } window.addEventListener("afterprint", fin); window.print();
@@ -92,8 +92,8 @@ function iniciar(C){
   var css = document.createElement("style"), I = "#" + C.el + " ";
   css.textContent = ".ttpq-g{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0;align-items:center}" + I + "button{font:inherit;font-weight:700;font-size:.9rem;min-height:42px;padding:8px 15px;border-radius:10px;border:1px solid var(--border);background:var(--card2);color:var(--text);cursor:pointer}" + I + "button:hover:not(:disabled){border-color:var(--accent)}" + I + "button:focus-visible," + I + "input:focus-visible{outline:2px solid var(--accent);outline-offset:1px}" + I + "button[aria-pressed=true]{background:linear-gradient(90deg,#22d3ee,#a78bfa);color:#06122b;border-color:transparent}" +
     I + ".k{background:linear-gradient(135deg,#15803d,#047857);color:#fff}" + I + ".n{background:linear-gradient(135deg,#0369a1,#4f46e5);color:#fff}" + I + ".b{border:3px solid #16a34a}" + I + ".m{border:3px solid #ef4444}.ttpq-d{color:var(--muted);font-size:.92rem;margin:6px 0}.ttpq-sc{margin-left:auto;color:var(--muted);font-size:.9rem}.ttpq-q{border:1px solid var(--border);border-radius:12px;background:var(--card);padding:14px 16px}.ttpq-e{font-size:1.12rem;margin:0 0 8px}.ttpq-eq{font-weight:700;margin:6px 0;overflow-wrap:anywhere}" + I + "label,.ttpq-l{display:block;font-weight:700;font-size:.9rem;margin:12px 0 4px}.ttpq-r{display:flex;align-items:center;gap:10px;font-weight:700}" + I + "input{height:44px;font:inherit;font-size:17px;border-radius:8px;border:1px solid var(--muted);background:var(--bg);color:var(--text);padding:4px 10px;width:180px;max-width:100%}" +
-    ".ttpq-n{border-left:3px solid #ef4444;background:var(--card2);padding:8px 12px;border-radius:0 8px 8px 0;margin:6px 0}.ttpq-n.s{border-color:#16a34a}.ttpq-n.p{border-color:var(--accent)}.ttpq-n p{margin:0 0 6px}@media (max-width:640px){.ttpq-sc{flex:1 1 100%;margin:0}}" +
-    ".ttpq-print{display:none}@media print{body.ttpq-imp{background:#fff!important}body.ttpq-imp>*:not(.ttpq-print){display:none!important}body.ttpq-imp .ttpq-print{display:block;color:#000;font:10.5pt Arial,sans-serif}.ttpq-print h1{font-size:15pt;margin:0 0 4pt}.ttpq-print p{margin:0 0 4pt;color:#000}.ttpq-print li{break-inside:avoid;margin:0 0 8pt}.ttpq-print .h li{padding-bottom:62pt}.ttpq-print .ttpq-cad{font-size:9.5pt;gap:4pt;margin:2pt 0}.ttpq-print .ttpq-cad s{text-decoration-color:#000}.ttpq-print section+section{break-before:page}}";
+    ".ttpq-n{border-left:3px solid #ef4444;background:var(--card2);padding:8px 12px;border-radius:0 8px 8px 0;margin:6px 0}.ttpq-n.s{border-color:#16a34a}.ttpq-n.p{border-color:var(--accent)}.ttpq-n p{margin:0 0 6px}.ttpq-n.s b{background:var(--mk);border-radius:5px;padding:1px 5px}@media (max-width:640px){.ttpq-sc{flex:1 1 100%;margin:0}}" +
+    ".ttpq-print{display:none}@media print{.ttpq-print .f{background:none;padding:0}body.ttpq-imp{background:#fff!important}body.ttpq-imp>*:not(.ttpq-print){display:none!important}body.ttpq-imp .ttpq-print{display:block;color:#000;font:10.5pt Arial,sans-serif}.ttpq-print h1{font-size:15pt;margin:0 0 4pt}.ttpq-print p{margin:0 0 4pt;color:#000}.ttpq-print li{break-inside:avoid;margin:0 0 8pt}.ttpq-print .h li{padding-bottom:62pt}.ttpq-print .ttpq-cad{font-size:9.5pt;gap:4pt;margin:2pt 0}.ttpq-print .ttpq-cad s{text-decoration-color:#000}.ttpq-print section+section{break-before:page}}";
   document.head.appendChild(css); nueva(); pinta();
 }
 window.TTP_tema = { num: num, resul: resul, leer: leer, cerca: cerca, az: az, cadena: cadena, iniciar: iniciar };
