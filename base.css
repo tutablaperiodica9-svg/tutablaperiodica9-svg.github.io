@@ -1,0 +1,39 @@
+/* Tu Tabla Periódica · Base común: tipografía y colores.
+   Diseño «cuaderno corregido», el mismo que tufisicaymates.com: papel cuadriculado (claro u oscuro), boli azul, correcciones en rojo y un color por curso. */
+
+/* ---------- tipografía (licencias: /assets/fuentes/LICENCIAS-cuaderno.txt) ---------- */
+@font-face { font-family: "Cuaderno Sans"; font-weight: 400; font-display: swap; src: url("/assets/fuentes/cuaderno-sans-400.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Cuaderno Sans"; font-weight: 700; font-display: swap; src: url("/assets/fuentes/cuaderno-sans-700.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Kalam"; font-weight: 400; font-display: swap; src: url("/assets/fuentes/kalam-latin-400-normal.woff2") format("woff2"); unicode-range: U+0000-00FF, U+2000-206F, U+20AC, U+2212; }
+@font-face { font-family: "Kalam"; font-weight: 700; font-display: swap; src: url("/assets/fuentes/kalam-latin-700-normal.woff2") format("woff2"); unicode-range: U+0000-00FF, U+2000-206F, U+20AC, U+2212; }
+@font-face { font-family: "Griego"; font-weight: 100 900; font-display: swap; src: url("/assets/fuentes/inter-greek-wght-normal.woff2") format("woff2"); unicode-range: U+0370-03FF; }
+
+/* ---------- colores ---------- */
+:root{
+  --texto:"Cuaderno Sans",Griego,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  --titulo:var(--texto);
+  --mano:Kalam,Griego,"Segoe Print","Bradley Hand",cursive;
+  --r:0px;
+  --bg:#fff;--card:#eff4fa;--card2:#e2eaf4;--border:#b4c8dc;--linea:#1f2430;--raya:#dbe7f3;
+  --text:#1f2430;--muted:#4a5468;--accent:#1b3fa0;--pri:#1b3fa0;--sel:#1b3fa0;--selt:#fff;
+  --ok:#17693a;--okbg:#e8f5ec;--err:#c0182a;--errbg:#fdeef0;--warn:#8a5200;--warnbg:#fff3d6;
+  --ej:#c0182a;--ej2:#fff;--mk:transparent;--accent2:var(--accent);--esq2:transparent;
+  color-scheme:light
+}
+:root[data-theme=dark]{
+  --bg:#171c27;--card:#202838;--card2:#2b354a;--border:#46536c;--linea:#eef1f6;--raya:#242d3e;
+  --text:#eef1f6;--muted:#b4bed0;--accent:#a9c1ff;--pri:#3558c8;--sel:#a9c1ff;--selt:#131a2b;
+  --ok:#7fd6a0;--okbg:#1b3226;--err:#ff9aa2;--errbg:#3a2127;--warn:#ffc46b;--warnbg:#3a2f17;
+  --ej:#ff9aa2;--ej2:#171c27;--mk:transparent;
+  color-scheme:dark
+}
+/* un color por curso y por apartado, los mismos que en tufisicaymates.com */
+:root{--k1:#ffc93c;--k2:#ff9466;--k3:#f5a3c7;--k4:#86cfa9;--k5:#7cc0ee;--k6:#2c46c2;--k7:#17202b;
+  --cuadros:linear-gradient(var(--raya) 1px,transparent 1px),linear-gradient(90deg,var(--raya) 1px,transparent 1px)}
+:root[data-theme=dark]{--k7:#39465e}
+/* familias de elementos: tintas planas, iguales en claro y en oscuro */
+:root{--f1:#ff9f80;--f2:#ffc56b;--f3:#a8d3f5;--f4:#9adbd0;--f5:#c8e08a;--f6:#ffe478;--f7:#dcb9f2;--f8:#b8c3f7;--f9:#f7b9d5;--f10:#d9c7b4}
+:focus-visible{outline:3px solid var(--err);outline-offset:2px}
+/* en papel, siempre con fondo blanco */
+@media print{:root[data-theme]{--bg:#fff;--card:#f2f5f7;--card2:#e5eaee;--border:#c9d1d9;--linea:#1f2430;--raya:#dbe7f3;--text:#1f2430;--muted:#526070;--accent:#1b3fa0;--ej2:#fff}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}

@@ -4,8 +4,8 @@
    - Nunca toca las estadísticas (GoatCounter) ni los datos de las cuentas (Supabase).
    Para vaciar todas las copias guardadas, cambia el número de CACHE. */
 "use strict";
-var CACHE = "ttp-2";
-var BASE = ["/manifest.webmanifest", "/assets/base.css?v=1", "/assets/temas.css?v=3", "/assets/portada.css?v=2", "/assets/js/tema.js?v=2", "/assets/fuentes/IBMPlexSans-Regular-Latin1.woff2", "/assets/fuentes/IBMPlexSans-SemiBold-Latin1.woff2", "/assets/fuentes/IBMPlexSansCondensed-Bold-Latin1.woff2", "/favicon.svg", "/favicon-32.png", "/icon-192.png"];
+var CACHE = "ttp-3";
+var BASE = ["/manifest.webmanifest", "/assets/base.css?v=1", "/assets/temas.css?v=3", "/assets/portada.css?v=2", "/assets/js/tema.js?v=2", "/assets/fuentes/cuaderno-sans-400.woff2", "/assets/fuentes/cuaderno-sans-700.woff2", "/assets/fuentes/kalam-latin-400-normal.woff2", "/favicon.svg", "/favicon-32.png", "/icon-192.png"];
 var CDN = "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2";
 var ESPERA = 4000; /* ms que se espera a internet si ya hay copia de la página */
 
