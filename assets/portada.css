@@ -149,7 +149,19 @@ html[data-theme] .fg-form{color:var(--accent);font-family:var(--texto);font-weig
 
 /* 10 Pantallas medianas y móvil: que el número atómico y la masa no se junten */
 .el-top{gap:3px}
-@media (max-width:1119px){.pt-grid{min-width:1180px}.lamina .pt-scroll{margin-top:16px}}
+@media (max-width:1119px){.lamina .pt-scroll{margin-top:16px}}
+@media (max-width:1119px){.pt-grid{min-width:1180px}}
+/* tabletas: la tabla cabe entera; en cada casilla, solo número y símbolo (el nombre queda para los lectores de pantalla).
+   La tabla en blanco sigue deslizándose: ahí se escriben nombres */
+@media (min-width:761px) and (max-width:1119px){
+  .pt-grid:not(#exam-grid){grid-template-columns:repeat(18,minmax(0,1fr));gap:2px;min-width:0}
+  .pt-grid:not(#exam-grid) .pt-spacer{min-height:0}
+  .el-tile{position:relative;min-height:58px;padding:4px 3px 5px 4px}
+  .el-top span+span{display:none}
+  .el-symbol{font-size:clamp(1.15rem,2.4vw,1.5rem)}
+  .el-name{position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+  .pt-grid:not(#exam-grid) .pt-series-label{font-size:.8rem;padding-right:6px}
+}
 @media (min-width:1120px) and (max-width:1260px){.el-tile{padding-left:4px;padding-right:4px}.el-top{font-size:.6rem}.el-name{font-size:.6rem}.lamina-rotulo .section-sub{display:none}.lamina-rotulo .toolbar{flex-wrap:wrap}.lamina-rotulo .toolbar input{flex:0 1 220px}}
 @media (max-width:760px){
   .app-wrap{padding:0 16px 24px}
