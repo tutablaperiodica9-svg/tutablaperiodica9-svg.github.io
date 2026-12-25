@@ -1,15 +1,15 @@
 /* Tu Tabla Periódica · Fondo claro u oscuro, menú de temas e índice de la página. Se carga en <head>, antes de pintar.
-   Usa la misma elección que la portada (localStorage «tp-theme»); si no hay ninguna, la del dispositivo. */
+   Usa la misma elección que la portada (localStorage «tp-theme»); si no hay ninguna, el claro. */
 (function(){
 "use strict";
 var D = document, H = D.documentElement, en = H.lang === "en", b = null;
 H.classList.add("js");
 function lee(){
   var t = null; try { t = localStorage.getItem("tp-theme"); } catch(e){}
-  return t === "light" || t === "dark" ? t : window.matchMedia && matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+  return t === "light" || t === "dark" ? t : "light";
 }
 function pon(t){
-  H.setAttribute("data-theme", t); var m = D.querySelector('meta[name="theme-color"]'); if (m) m.setAttribute("content", t === "light" ? "#ffffff" : "#1b2925");
+  H.setAttribute("data-theme", t); var m = D.querySelector('meta[name="theme-color"]'); if (m) m.setAttribute("content", t === "light" ? "#1b3fa0" : "#171c27");
   if (b) b.textContent = t === "light" ? (en ? "Dark mode" : "Modo oscuro") : en ? "Light mode" : "Modo claro";
 }
 pon(lee());
