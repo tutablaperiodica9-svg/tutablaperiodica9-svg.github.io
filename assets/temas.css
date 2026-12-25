@@ -153,3 +153,24 @@ html[lang=en] .esq::before{content:"Diagram"}
 
 /* 11 Impresión */
 @media print{.indice,.enpag,.top button,.top .lang{display:none!important}.wrap{display:block}.ej,.esq,.ojo>li{break-inside:avoid}}
+
+/* 12 Cuaderno: hoja de cuadros, rotulador rojo y letra a mano */
+@media screen{
+h2{border-top:0;padding:0 0 8px;border-bottom:2px solid var(--linea)}
+h1{letter-spacing:-.02em}
+.top button.tema{border-color:transparent;color:var(--accent)}
+.indice a:hover,.enpag a:hover,.crumbs a:hover,main a:not(.cta):not([class*=fam]):hover{color:var(--err)}
+.ej,details.ej,details.ej:first-of-type,html main [class^=ttp][class$="-q"]{background-color:var(--bg);background-image:var(--cuadros);background-size:26px 26px;border:1px solid var(--border)}
+html main [class^=ttp][class$="-q"]{padding:20px;border-radius:0}
+html main [class^=ttp] button{border-radius:0}
+html main [class^=ttp] button:not([aria-pressed=true]):not([class*=pri]):not([class$="-ok"]){background-color:var(--bg)}
+.ej h3::before,details.ej>summary::before{padding:0;margin-right:12px;background:none;color:var(--ej);font:700 1.4rem/1 var(--mano);vertical-align:0}
+.ej b,.ej strong{padding:0}
+.ej:not(details) ol>li::before{color:var(--accent)}
+.ojo>li::before{font-family:var(--mano)}
+html main [class^=ttp] input:not([type=checkbox]):not([type=radio]):not([type=number]){font-family:var(--mano)!important;font-size:1.5rem!important;color:var(--accent)!important;background:var(--bg)!important;border:2px solid var(--linea);border-radius:0!important;padding:7px 12px 1px!important;height:52px!important}
+html main [class^=ttp] input::placeholder{font:400 .92rem var(--texto);letter-spacing:-.01em}
+html main [class^=ttp][class$="-n"],html main [class^=ttp][class$="-fb"] li{border-left:0;background:none;padding:4px 0;color:var(--err);font:400 1.3rem/1.35 var(--mano)}
+.wrap>.top{border-bottom:0;padding-bottom:20px;background:linear-gradient(90deg,var(--k1) 0 14.29%,var(--k2) 0 28.57%,var(--k3) 0 42.86%,var(--k4) 0 57.14%,var(--k5) 0 71.43%,var(--k6) 0 85.72%,var(--k7) 0) 0 100%/100% 7px no-repeat}
+.big-sym{letter-spacing:-.02em}
+}
