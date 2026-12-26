@@ -2,7 +2,7 @@
    Las preguntas de cálculo salen de los archivos de cada tema (ARCH): si uno cambia, sube aquí también su ?v=. Mismo número de modelo = mismo examen. */
 (function(){
 "use strict";
-var ARCH = { fic: "fichas-formulacion.js?v=3", fac: "factores.js?v=3", par: "particulas.js?v=2", con: "configuracion.js?v=3", ppq: "propiedades-extra-es.js?v=1", pro: "problemas-tema.js?v=5", est: "estequiometria.js?v=1", gas: "gases.js?v=1", dis: "disoluciones.js?v=1", ph: "acido-base.js?v=1", equ: "equilibrio.js?v=1", red: "redox.js?v=1", ter: "termoquimica.js?v=1", cin: "cinetica.js?v=1" };
+var ARCH = { fic: "fichas-formulacion.js?v=3", fac: "factores.js?v=3", par: "particulas.js?v=2", con: "configuracion.js?v=3", ppq: "propiedades-extra-es.js?v=1", pro: "problemas-tema.js?v=5", est: "estequiometria.js?v=1", gas: "gases.js?v=1", dis: "disoluciones.js?v=1", ph: "acido-base.js?v=1", equ: "equilibrio.js?v=1", red: "redox.js?v=1", ter: "termoquimica.js?v=1", cin: "cinetica.js?v=1", ava: "examenes-avanzado.js?v=1" };
 var CUR = [["2-eso", "2.º ESO", 50, 10, 25], ["3-eso", "3.º ESO", 50, 10, 25], ["4-eso", "4.º ESO", 50, 10, 25], ["1-bachillerato", "1.º Bachillerato", 90, 10, 40], ["2-bachillerato", "2.º Bachillerato", 90, 10, 40], ["universidad", "Universidad", 120, 12, 50]]; /* id, nombre, minutos, preguntas, compuestos */
 var SUB = "₀₁₂₃₄₅₆₇₈₉", SUP = "⁰¹²³⁴⁵⁶⁷⁸⁹";
 function az(a){ return a[Math.floor(Math.random() * a.length)]; }
@@ -30,6 +30,7 @@ function banco(k, c){
   l = T[k].slice(); if (k === "aci") l = l.concat(c > 2 ? OXA.concat(T.acb) : OXA.slice(0, 6)); if (k === "oxs" && c > 2) l = l.concat(T.oxb); if (k === "com") l = l.concat(COO);
   return l;
 }
+function banca(k, c){ return ORG[k] ? window.TTP_avanzado.ORG[k].filter(function(x){ return c > 2 || x.b; }).concat(mez(ORG[k].filter(function(x){ return (c > 2 || x.b) && x.f.length > 11; })).slice(0, 6)) : banco(k, c).filter(function(x){ return dificil(k, x); }); }
 /* nombres: sin mayúsculas, tildes, espacios ni guiones, y con las variantes admitidas igualadas */
 function nNom(t){
   t = String(t).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/zinc/g, "cinc").replace(/yodi|iodi/g, "yodi").replace(/^\s*(ion|cation|anion)\s+/, "").replace(/bicarbonato/, "hidrogenocarbonato");
@@ -43,18 +44,36 @@ function nFor(t){ return String(t).replace(/[₀-₉]/g, function(c){ return SUB
 function pForm(k, x, formular){
   if (ORG[k]){
     if (!formular) return { k: "nom", e: "<b>" + x.f + "</b>", p: [{ et: "Nombre", v: may(x.n[0]), ok: function(t){ return okNom(x.n, t); } }], det: x.f, org: 1 };
-    var o = mez(ORG[k].filter(function(y){ return y !== x; })).sort(function(a, b){ return Math.abs(a.f.length - x.f.length) - Math.abs(b.f.length - x.f.length); }).slice(0, 3).concat([x]).map(function(y){ return y.f; });
+    var o = mez((x.a ? window.TTP_avanzado.ORG : ORG)[k].filter(function(y){ return y !== x; })).sort(function(a, b){ return Math.abs(a.f.length - x.f.length) - Math.abs(b.f.length - x.f.length); }).slice(0, 3).concat([x]).map(function(y){ return y.f; });
     return { k: "for", e: "<b>" + may(x.n[0]) + "</b>", p: [opc("Fórmula", mez(o), x.f)], det: x.n[0], org: 1 };
   }
   if (formular) return { k: "for", e: "<b>" + may(x[1]) + "</b>", p: [{ et: "Fórmula", v: x[0], ok: function(t){ return nFor(t) === nFor(x[0]); }, pi: function(t){ return nFor(t).toLowerCase() === nFor(x[0]).toLowerCase() ? "Revisa las mayúsculas y las minúsculas de los símbolos." : ""; } }], det: x[1] };
   return { k: "nom", e: "<b>" + x[0] + "</b>", p: [{ et: "Nombre", v: may(x[1]) + (x[2] ? " / " + x[2] : ""), ok: function(t){ return okNom([x[1], x[2]], t); }, pi: function(t){ return nNom(t).replace(/\(.*?\)/, "") === nNom(x[1]).replace(/\(.*?\)/, "") ? "Revisa el número de oxidación." : ""; } }], det: x[0] };
 }
+/* nivel avanzado: sin los compuestos inmediatos, con los dos nombres y el estado de oxidación del átomo central */
+var CEN = [["Cl", "cloro"], ["Br", "bromo"], ["I", "yodo"], ["N", "nitrógeno"], ["S", "azufre"], ["C", "carbono"], ["P", "fósforo"], ["Mn", "manganeso"], ["Cr", "cromo"], ["Se", "selenio"], ["As", "arsénico"], ["B", "boro"]], EOX = "hipoclorito 1|clorito 3|clorato 5|perclorato 7|bromato 5|yodato 5|nitrito 3|nitrato 5|sulfito 4|sulfato 6|carbonato 4|fosfato 5|permanganato 7|cromato 6|dicromato 6|hidrogenocarbonato 4|hidrogenosulfato 6|hidrogenosulfuro -2|dihidrogenofosfato 5|hidrogenofosfato 5".split("|").map(function(x){ return x.split(" "); });
+function eox(k, x){
+  var a, v, m; if (k === "aci"){ a = nFor(x[0]).match(/^H(\d*)([A-Z][a-z]?)(\d*)O(\d*)$/); if (!a) return null; v = (2 * (a[4] || 1) - (a[1] || 1)) / (a[3] || 1); a = a[2]; }
+  else { m = x[1].replace(/^ion /, "").split(" ")[0]; v = EOX.filter(function(y){ return y[0] === m; })[0]; if (!v) return null; v = +v[1]; a = { clor: "Cl", brom: "Br", yoda: "I", nitr: "N", sulf: "S", carb: "C", fosf: "P", mang: "Mn", crom: "Cr" }[m.replace(/^(dihidrogeno|hidrogeno|hipo|di)/, "").replace(/^per/, "").slice(0, 4)]; }
+  return { et: "Estado de oxidación del " + CEN.filter(function(y){ return y[0] === a; })[0][1], c: 1, v: (v < 0 ? "−" : "+") + Math.abs(v), ok: function(t){ return t.trim() !== "" && +t.replace(/\s/g, "").replace(/[−–]/, "-").replace(/^(\d)([+-])$/, "$2$1") === v; } };
+}
+function dificil(k, x){
+  if (x.f) return x.a; if (k === "ion") return /\(/.test(x[1]) || /O/.test(x[0]) && x[0] !== "OH⁻"; if (/^(aci|sac|per|com)$/.test(k)) return true;
+  return /\(/.test(x[1]) || /\(/.test(x[0]) || (x[0].match(/[₂-₉]/g) || []).length > 1 || /carbono|nitrógeno|azufre|fósforo|silicio|fosfano|silano|amoniaco|hidrógeno/.test(x[1]);
+}
+function pAva(k, x, formular){
+  var q = pForm(k, x, formular), o = /^(aci|ion|oxs|sac)$/.test(k) && eox(k, x), d = x[2] && !/^(ácido|ion|azano)/.test(x[2]); if (x.f) return q;
+  if (formular){ if (d && /^(mon|di|tri|tetr|pent|hex|hept)| de (di|tri|tetr)/.test(x[2]) && Math.random() < 0.5) q.e = "<b>" + may(x[2]) + "</b>"; }
+  else if (d && k !== "com") q.p = [{ et: "Con número de oxidación", v: may(x[1]), ok: function(t){ return okNom([x[1]], t); }, pi: q.p[0].pi }, { et: "Con prefijos", v: may(x[2]), ok: function(t){ return !/\(/.test(t) && (!/^mon/.test(x[2]) || !/\(/.test(x[1]) || /^\s*mon/i.test(t)) && okNom([x[2]], t); } }];
+  else if (/^ácido/.test(x[2])) q.p = [{ et: "Como gas", v: may(x[1]), ok: function(t){ return okNom([x[1]], t); } }, { et: "Disuelto en agua", v: may(x[2]), ok: function(t){ return okNom([x[2]], t); } }];
+  if (o) q.p.push(o); return q;
+}
 function opc(et, op, r, pi){ return { et: et, op: op, v: r, ok: function(t){ return t === r; }, pi: function(){ return pi || ""; } }; }
 /* examen de formulación: reparte entre los bloques y alterna formular y nombrar */
-function exForm(c, b, n){
-  var L = BLO.filter(function(x){ return b ? x[0] === b : x[3] <= c; }), pilas = L.map(function(x){ return mez([].concat.apply([], x[2].map(function(k){ return mez(banco(k, c)).slice(0, 60).map(function(y){ return [k, y]; }); }))); }), r = [], i = 0, q, vis = {}, f;
+function exForm(c, b, n, a){
+  var L = BLO.filter(function(x){ return b ? x[0] === b : x[3] <= c; }), pilas = L.map(function(x){ return mez([].concat.apply([], x[2].map(function(k){ return mez(a ? banca(k, c) : banco(k, c)).slice(0, 60).map(function(y){ return [k, y]; }); }))); }), r = [], i = 0, q, vis = {}, f;
   while (r.length < n && pilas.some(function(p){ return p.length; })){ q = pilas[i++ % pilas.length].pop(); if (!q) continue; f = q[1].f || q[1][0]; if (vis[f]) continue; vis[f] = 1; r.push(q); }
-  return mez(r).map(function(x, j){ return pForm(x[0], x[1], j % 2 === 0); }).sort(function(a, b){ return (a.k === "nom") - (b.k === "nom"); });
+  return mez(r).map(function(x, j){ return (a ? pAva : pForm)(x[0], x[1], j % 2 === 0); }).sort(function(a, b){ return (a.k === "nom") - (b.k === "nom"); });
 }
 
 /* ---------- bancos por temas ---------- */
@@ -117,10 +136,11 @@ function pEnl(c){ return function(){
     return { e: "Según la teoría RPECV, ¿cómo es la molécula <b>" + x.m + "</b>?", p: p, s: x.m + ": " + x.g + ", con " + x.l + (x.l === 1 ? " par libre" : " pares libres") + " en el átomo central. Es " + (x.p ? "polar: los dipolos no se anulan" : "apolar: los dipolos se anulan") + (c > 3 && x.h !== "-" ? ". Hibridación " + x.h : "") + ".", det: "geometría de " + x.m }; }
   return c < 3 ? [tip, t[0], tip, t[1], tip, t[2], t[3], tip, t[4], t[5]] : [geo, t[0], geo, t[1], c === 3 ? tip : geo, t[2], geo, t[3], c === 3 ? tip : geo, t[4], geo, t[5]];
 }; }
-function pAju(ns){ return function(){ return mez(AJU.filter(function(x){ return ns.indexOf(x.n) >= 0; })).map(function(x){ return function(){
+function pAju(ns){ return function(){ return ajusta(AJU.filter(function(x){ return ns.indexOf(x.n) >= 0; })); }; }
+function ajusta(L){ return mez(L).map(function(x){ return function(){
   function ec(c){ var i = 0; return x.l.map(function(l){ return l.map(function(s){ var k = c ? c[i++] : 1; return (k > 1 ? k + " " : "") + s; }).join(" + "); }).join(" → "); }
   return { e: "Ajusta la ecuación con los enteros más pequeños. Si un coeficiente es 1, escribe 1.", eq: ec(), p: [{ et: "Coeficientes", co: x.l, v: ec(x.c), ok: function(t){ return t === x.c.join(","); }, pi: function(t){ var a = t.split(",").map(Number), k = a[0] / x.c[0]; return k > 0 && a.every(function(v, i){ return Math.abs(v - k * x.c[i]) < 1e-9; }) ? "Está ajustada, pero hay que simplificar los coeficientes." : "Cuenta los átomos de cada elemento a los dos lados."; } }], s: "", det: "ajuste: " + ec(x.c) };
-}; }); }; }
+}; }); }
 function pMat(){ return function(){
   var r = mez(test(MAT, "0")).map(function(x){ return function(){ return pTest(x); }; });
   function den(){ var S = az([["hierro", 7.9], ["aluminio", 2.7], ["cobre", 8.9], ["plomo", 11.3], ["aceite", 0.9], ["alcohol", 0.8], ["mercurio", 13.6]]), V = az([5, 10, 20, 25, 40, 50, 100, 200]), m = +(S[1] * V).toFixed(2), k = Math.floor(Math.random() * 3), R = [S[1], m, V][k], u = ["g/cm³", "g", "cm³"][k], N = function(x){ return String(x).replace(".", ","); };
@@ -155,8 +175,8 @@ var TEM = [
   ["organica", "Química orgánica e isomería", "organica", ["fic"], [null, null, pOrg(2), pOrg(3), pOrg(4), pOrg(5)]]
 ];
 function temas(c){ return TEM.filter(function(t){ return t[4][c]; }); }
-function exTema(c, b, n){
-  var L = b ? [TEM.filter(function(t){ return t[0] === b; })[0]] : temas(c), G = L.map(function(t){ return t[4][c](); }), r = [], vis = {}, i = 0, g = 0, k, q;
+function exTema(c, b, n, a){
+  var L = b ? [TEM.filter(function(t){ return t[0] === b; })[0]] : temas(c), G = L.map(function(t){ return (a ? window.TTP_avanzado.T[t[0]] : t[4])[c](); }), r = [], vis = {}, i = 0, g = 0, k, q;
   if (!b){ var o = mez(L.map(function(_, j){ return j; })); L = o.map(function(j){ return L[j]; }); G = o.map(function(j){ return mez(G[j]); }); }
   while (r.length < n && g++ < 600){ k = b ? 0 : i % L.length; var f = G[k][Math.floor(b ? i : i / L.length) % G[k].length]; i++; if (!f) continue; q = f(); if (vis[q.e + (q.eq || "")]) continue; vis[q.e + (q.eq || "")] = 1; q.t = L[k]; r.push(q); }
   return r;
@@ -164,28 +184,28 @@ function exTema(c, b, n){
 
 /* ---------- examen ---------- */
 var X = { f: { tit: "Formulación", l: function(c){ return BLO.filter(function(b){ return b[3] <= c; }); }, todo: "Todos los bloques juntos" }, t: { tit: "Por temas", l: temas, todo: "Todos los temas del curso" } };
-function titulo(E){ var l = X[E.m].l(E.c).filter(function(b){ return b[0] === E.b; })[0]; return (E.m === "f" ? "Formulación: " + (l ? l[1].replace("Orgánica: ", "orgánica, ") : "todos los bloques") : l ? l[1] : "Todos los temas") + " · " + CUR[E.c][1]; }
-function archivos(E){ return E.m === "f" ? ["fic"] : (E.b ? TEM.filter(function(t){ return t[0] === E.b; }) : temas(E.c)).reduce(function(a, t){ return a.concat(t[3].filter(function(x){ return a.indexOf(x) < 0; })); }, []); }
-function preguntas(E){ var u = CUR[E.c]; return conSemilla(E.s, function(){ return E.m === "f" ? exForm(E.c, E.b, u[4]) : exTema(E.c, E.b, u[3]); }); }
+function titulo(E){ var l = X[E.m].l(E.c).filter(function(b){ return b[0] === E.b; })[0]; return (E.m === "f" ? "Formulación: " + (l ? l[1].replace("Orgánica: ", "orgánica, ") : "todos los bloques") : l ? l[1] : "Todos los temas") + " · " + CUR[E.c][1] + (E.n ? " · Avanzado" : ""); }
+function archivos(E){ var l = E.m === "f" ? ["fic"] : (E.b ? TEM.filter(function(t){ return t[0] === E.b; }) : temas(E.c)).reduce(function(a, t){ return a.concat(t[3].filter(function(x){ return a.indexOf(x) < 0; })); }, []); return E.n ? l.concat(["pro", "ava"].filter(function(x){ return l.indexOf(x) < 0; })) : l; }
+function preguntas(E){ var u = CUR[E.c]; return conSemilla(E.s, function(){ return E.m === "f" ? exForm(E.c, E.b, u[4], E.n) : exTema(E.c, E.b, u[3], E.n); }); }
 /* puntos de una pregunta (0 a 1): cada apartado vale lo mismo */
 function puntua(q, r){ return q.p.reduce(function(a, p, j){ return a + (r && String(r[j] || "").trim() && p.ok(String(r[j])) ? 1 : 0); }, 0) / q.p.length; }
-window.TTP_examenes = { CUR: CUR, BLO: BLO, TEM: TEM, X: X, preguntas: preguntas, archivos: archivos, puntua: puntua, ARCH: ARCH, ORG: ORG, okNom: okNom, nFor: nFor, AJU: AJU, titulo: titulo };
+window.TTP_examenes = { CUR: CUR, BLO: BLO, TEM: TEM, X: X, preguntas: preguntas, archivos: archivos, puntua: puntua, ARCH: ARCH, ORG: ORG, okNom: okNom, nFor: nFor, AJU: AJU, titulo: titulo, gen: { nFor: nFor, pForm: pForm, pFac: pFac, pPar: pPar, pCon: pCon, pAju: pAju, ajusta: ajusta, pro: pro } };
 
 var el = document.getElementById("ttpx"); if (!el) return;
-var CL = "ttp_examen", CH = "ttp_examenes", E = { m: "f", c: 0, b: "", s: 0 }, Q = null, rel = null, puestos = {};
+var CL = "ttp_examen", CH = "ttp_examenes", E = { m: "f", c: 0, b: "", s: 0, n: 0 }, Q = null, rel = null, puestos = {};
 function lee(k, d){ try { return JSON.parse(localStorage.getItem(k)) || d; } catch(e){ return d; } }
 function pon(k, v){ try { if (v == null) localStorage.removeItem(k); else localStorage.setItem(k, JSON.stringify(v)); } catch(e){} }
 function evento(n){ try { window.goatcounter.count({ path: "evento/" + n, title: n, event: true }); } catch(e){} }
 function carga(l, ok, mal){ var i = 0; (function sig(){ if (i >= l.length) return ok(); var k = l[i++]; if (puestos[k]) return sig(); var s = document.createElement("script"); s.src = "/assets/js/" + ARCH[k]; s.onload = function(){ puestos[k] = 1; sig(); }; s.onerror = mal; document.head.appendChild(s); })(); }
-function codigo(){ return CUR[E.c][0] + "/" + (E.m === "f" ? "formulacion" : "temas") + "/" + (E.b || "todo"); }
-function deCodigo(h){ var a = decodeURIComponent(h).split("/"), c = CUR.map(function(x){ return x[0]; }).indexOf(a[0]), m = a[1] === "temas" ? "t" : "f"; if (c < 0) return false; E.c = c; E.m = m; E.b = X[m].l(c).some(function(b){ return b[0] === a[2]; }) ? a[2] : ""; E.s = /^\d{1,6}$/.test(a[3] || "") ? +a[3] : 0; return true; }
+function codigo(){ return CUR[E.c][0] + (E.n ? "-avanzado" : "") + "/" + (E.m === "f" ? "formulacion" : "temas") + "/" + (E.b || "todo"); }
+function deCodigo(h){ var a = decodeURIComponent(h).split("/"), v = /-avanzado$/.test(a[0]), c = CUR.map(function(x){ return x[0]; }).indexOf(a[0].replace(/-avanzado$/, "")), m = a[1] === "temas" ? "t" : "f"; if (c < 0) return false; E.c = c; E.n = v ? 1 : 0; E.m = m; E.b = X[m].l(c).some(function(b){ return b[0] === a[2]; }) ? a[2] : ""; E.s = /^\d{1,6}$/.test(a[3] || "") ? +a[3] : 0; return true; }
 function boton(k, v, t, on){ return '<button type="button" data-' + k + '="' + v + '" aria-pressed="' + on + '">' + t + "</button>"; }
 function reloj(ms){ var s = Math.max(0, Math.ceil(ms / 1000)), m = Math.floor(s / 60); return m + ":" + ("0" + s % 60).slice(-2); }
 function nota(x){ return (Math.round(x * 10) / 10).toFixed(1).replace(".", ","); }
 
 function inicio(msg){
   clearInterval(rel); Q = null; var u = CUR[E.c], h = lee(CH, []);
-  el.innerHTML = (msg ? "<p><b>" + msg + "</b></p>" : "") + '<div class="ttpx-g" role="group" aria-label="Tipo de examen">' + ["f", "t"].map(function(m){ return boton("m", m, X[m].tit, E.m === m); }).join("") + '</div><h3>Curso</h3><div class="ttpx-g">' + CUR.map(function(c, i){ return boton("c", i, c[1], E.c === i); }).join("") + "</div><h3>" + (E.m === "f" ? "Bloque" : "Tema") + '</h3><div class="ttpx-g">' + [["", X[E.m].todo]].concat(X[E.m].l(E.c)).map(function(b){ return boton("b", b[0], b[1], E.b === b[0]); }).join("") + "</div>" +
+  el.innerHTML = (msg ? "<p><b>" + msg + "</b></p>" : "") + '<div class="ttpx-g" role="group" aria-label="Tipo de examen">' + ["f", "t"].map(function(m){ return boton("m", m, X[m].tit, E.m === m); }).join("") + '</div><h3>Curso</h3><div class="ttpx-g">' + CUR.map(function(c, i){ return boton("c", i, c[1], E.c === i); }).join("") + '</div><h3>Nivel</h3><div class="ttpx-g" role="group" aria-label="Nivel">' + ["Normal", "Avanzado"].map(function(t, i){ return boton("n", i, t, E.n === i); }).join("") + "</div>" + '<p class="ttpx-d">' + (E.n ? E.m === "f" ? "Los compuestos más difíciles del curso, con los dos nombres y el estado de oxidación." : "Problemas de varios pasos, con el mismo temario del curso." : "Las preguntas básicas del curso.") + "</p><h3>" + (E.m === "f" ? "Bloque" : "Tema") + '</h3><div class="ttpx-g">' + [["", X[E.m].todo]].concat(X[E.m].l(E.c)).map(function(b){ return boton("b", b[0], b[1], E.b === b[0]); }).join("") + "</div>" +
     '<div class="ttpx-r"><p><b>' + titulo(E) + "</b><br>" + (E.m === "f" ? "Hasta " + u[4] + " compuestos" : u[3] + " preguntas") + " · " + u[2] + " minutos · se corrige solo, con nota sobre 10" + (E.s ? "<br>Modelo " + E.s : "") + '</p><div class="ttpx-g"><button type="button" class="k" data-a="ini">Empezar el examen</button><button type="button" data-a="imp">Imprimir con soluciones</button></div><p class="ttpx-d">El tiempo empieza al pulsar el botón y no se para aunque cierres la página. Lo que escribas se guarda en este dispositivo.</p></div>' +
     (h.length ? "<h3>Tus últimos exámenes</h3><div class=\"tbl\"><table><tr><th>Fecha</th><th>Examen</th><th>Tiempo</th><th>Nota</th></tr>" + h.slice(0, 8).map(function(x){ return "<tr><td>" + new Date(x.d).toLocaleDateString("es-ES") + "</td><td>" + esc(x.t) + "</td><td>" + (+x.m || 0) + " min</td><td><b>" + nota(+x.n || 0) + "</b></td></tr>"; }).join("") + "</table></div>" : "");
 }
@@ -204,7 +224,7 @@ function lista(fin){
     if (f && q.k !== ant){ ant = q.k; cab = "<h3>" + (q.k === "for" ? "Escribe o elige la fórmula" : "Escribe el nombre") + "</h3>"; }
     if (fin){ sol = q.p.map(function(p, j){ var t = String(r[j] || "").trim(), b = t.replace(/,/g, "") && p.ok(t), a; if (b) return ""; a = t.replace(/,/g, "") && p.pi ? p.pi(t) : ""; return "<p><b>" + (q.p.length > 1 || !f ? p.et + ": " : "Correcto: ") + "</b>" + p.v + (t ? "" : " (sin contestar)") + (a ? "<br><span>" + a + "</span>" : "") + "</p>"; }).join("");
       if (n < 1) sol = '<div class="ttpx-s">' + sol + (q.s ? "<details><summary>Ver la solución</summary>" + q.s + "</details>" : "") + "</div>"; }
-    return cab + '<section class="ttpx-p' + (f ? " fo" : "") + (fin ? n === 1 ? " b" : " m" : "") + '" aria-label="Pregunta ' + (i + 1) + '"><b class="ttpx-num">' + (i + 1) + "</b><div>" + cuerpo(q) + '<div class="ttpx-a">' + q.p.map(function(p, j){ var t = String(r[j] || ""); return campo(p, i, j, r[j], fin, fin && !!t.trim() && p.ok(t)); }).join("") + "</div>" + sol + "</div></section>";
+    return cab + '<section class="ttpx-p' + (f ? " fo" : "") + (f && q.p.length > 1 ? " mu" : "") + (fin ? n === 1 ? " b" : " m" : "") + '" aria-label="Pregunta ' + (i + 1) + '"><b class="ttpx-num">' + (i + 1) + "</b><div>" + cuerpo(q) + '<div class="ttpx-a">' + q.p.map(function(p, j){ var t = String(r[j] || ""); return campo(p, i, j, r[j], fin, fin && !!t.trim() && p.ok(t)); }).join("") + "</div>" + sol + "</div></section>";
   }).join("");
 }
 function examen(){
@@ -218,7 +238,7 @@ function tic(){
   [10, 5, 1].forEach(function(x){ if (m === x && E.av !== x){ E.av = x; v.textContent = x === 1 ? "Queda 1 minuto." : "Quedan " + x + " minutos."; } });
   if (q <= 0) corrige("Se ha acabado el tiempo. Este es tu resultado:");
 }
-function guarda(){ pon(CL, { m: E.m, c: E.c, b: E.b, s: E.s, fin: E.fin, r: E.r }); }
+function guarda(){ pon(CL, { m: E.m, c: E.c, n: E.n, b: E.b, s: E.s, fin: E.fin, r: E.r }); }
 function empieza(s, r, fin){
   E.s = s || 1 + Math.floor(Math.random() * 999999); el.innerHTML = "<p>Preparando el examen…</p>";
   carga(archivos(E), function(){
@@ -262,7 +282,7 @@ el.addEventListener("change", function(e){ if (e.target.type === "radio") anota(
 el.addEventListener("keydown", function(e){ if (e.key !== "Enter" || e.target.tagName !== "INPUT") return; e.preventDefault(); var l = [].slice.call(el.querySelectorAll("input:not([disabled])")), s = l[l.indexOf(e.target) + 1]; if (s) s.focus(); });
 el.addEventListener("click", function(e){
   var b = e.target.closest("button"), D, s; if (!b) return; D = b.dataset;
-  if (D.m != null){ E.m = D.m; E.b = ""; E.s = 0; s = '[data-m="' + D.m + '"]'; } if (D.c != null){ E.c = +D.c; if (!X[E.m].l(E.c).some(function(x){ return x[0] === E.b; })) E.b = ""; E.s = 0; s = '[data-c="' + D.c + '"]'; } if (D.b != null){ E.b = D.b; E.s = 0; s = '[data-b="' + D.b + '"]'; }
+  if (D.m != null){ E.m = D.m; E.b = ""; E.s = 0; s = '[data-m="' + D.m + '"]'; } if (D.c != null){ E.c = +D.c; if (!X[E.m].l(E.c).some(function(x){ return x[0] === E.b; })) E.b = ""; E.s = 0; s = '[data-c="' + D.c + '"]'; } if (D.n != null && b.tagName === "BUTTON"){ E.n = +D.n; E.s = 0; s = '[data-n="' + D.n + '"]'; } if (D.b != null){ E.b = D.b; E.s = 0; s = '[data-b="' + D.b + '"]'; }
   if (s){ inicio(); try { history.replaceState(null, "", "#" + codigo()); } catch(x){} el.querySelector(s).focus({ preventScroll: true }); return; }
   if (D.a === "ini") empieza(E.s); if (D.a === "imp") imprimir(); if (D.a === "ent") entregar(); if (D.a === "seg"){ E.seg = 0; document.getElementById("ttpx-v").textContent = ""; }
   if (D.a === "otro") empieza(0); if (D.a === "rep") empieza(E.s); if (D.a === "ele"){ E.s = 0; inicio(); el.scrollIntoView(); }
@@ -271,13 +291,13 @@ el.addEventListener("click", function(e){
 var css = document.createElement("style");
 css.textContent = "#ttpx button{font:inherit;font-weight:700;font-size:.92rem;min-height:42px;padding:8px 15px;border:1px solid var(--border);background:var(--card2);color:var(--text);cursor:pointer}#ttpx button:hover{border-color:var(--accent)}#ttpx button[aria-pressed=true]{background:var(--sel);color:var(--selt);border-color:transparent}#ttpx button.k{background:var(--pri);color:#fff}#ttpx h3{margin:18px 0 6px}#ttpx{scroll-margin-top:12px}.ttpx-g{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 14px}.ttpx-d{color:var(--muted);font-size:.92rem}.ttpx-r{border:2px solid var(--linea);padding:4px 18px 8px;margin:20px 0}" +
   ".ttpx-b{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:16px;padding:10px 14px;background:var(--linea);color:var(--bg);margin-bottom:14px}.ttpx-b>b{font-size:1.5rem;font-variant-numeric:tabular-nums}.ttpx-b span{flex:1}.ttpx-b.u{background:var(--err)}.ttpx-v:empty{display:none}.ttpx-v{font-weight:700}.ttpx-p{display:grid;grid-template-columns:34px 1fr;padding:16px 0;border-bottom:1px solid var(--border);scroll-margin-top:80px}.ttpx-p.b{border-left:6px solid var(--ok);padding-left:12px}.ttpx-p.m{border-left:6px solid var(--err);padding-left:12px}.ttpx-num{color:var(--accent)}.ttpx-e{margin:0 0 8px}.ttpx-eq{font-weight:700;margin:0 0 8px;overflow-wrap:anywhere}.ttpx-a{display:flex;flex-wrap:wrap;gap:12px 22px;align-items:flex-end}" +
-  ".ttpx-p.fo>div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:6px 18px;align-items:center}.ttpx-p.fo .ttpx-e{margin:0;overflow-wrap:anywhere}.ttpx-p.fo .ttpx-s{grid-column:1/-1}.ttpx-p.fo label[for],.ttpx-p.fo legend{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.ttpx-i{flex:1 1 220px;max-width:420px}.ttpx-i.c{flex:0 1 150px}.ttpx-i label,.ttpx-o legend{display:block;font-weight:700;font-size:.9rem;margin-bottom:4px;padding:0}.ttpx-i>div{display:flex;align-items:center;gap:8px;font-weight:700}#ttpx .ttpx-i input{width:100%;min-width:0;box-sizing:border-box}.ttpx-i span{white-space:nowrap}" +
+  ".ttpx-p.fo>div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:6px 18px;align-items:center}.ttpx-p.fo .ttpx-e{margin:0;overflow-wrap:anywhere}.ttpx-p.fo .ttpx-s{grid-column:1/-1}.ttpx-p.fo label[for],.ttpx-p.fo legend{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.ttpx-p.mu label[for]{position:static;width:auto;height:auto;overflow:visible;clip-path:none}.ttpx-i{flex:1 1 220px;max-width:420px}.ttpx-i.c{flex:0 1 150px}.ttpx-i label,.ttpx-o legend{display:block;font-weight:700;font-size:.9rem;margin-bottom:4px;padding:0}.ttpx-i>div{display:flex;align-items:center;gap:8px;font-weight:700}#ttpx .ttpx-i input{width:100%;min-width:0;box-sizing:border-box}.ttpx-i span{white-space:nowrap}" +
   ".ttpx-o{border:0;padding:0;margin:0;flex:1 1 100%;min-width:0}.ttpx-o label{display:inline-flex;align-items:center;gap:8px;margin:0 18px 4px 0;min-height:38px;cursor:pointer}.ttpx-o input{width:20px;height:20px;flex:none;accent-color:var(--accent)}.ttpx-c{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-weight:700}.ttpx-c i{font-style:normal}.ttpx-c span{display:inline-flex;align-items:center;gap:6px}#ttpx .ttpx-c input{width:52px;text-align:center;padding:7px 2px 1px!important}.ttpx-i.b input,.ttpx-c.b input{border-color:var(--ok)!important}.ttpx-i.m input,.ttpx-c.m input{border-color:var(--err)!important}.ttpx-o.b input:checked+span{color:var(--ok);font-weight:700}.ttpx-o.m input:checked+span{color:var(--err);font-weight:700}" +
   ".ttpx-s{margin-top:10px;background:var(--card);padding:8px 14px}.ttpx-s p{margin:0 0 6px}.ttpx-s>p>b:first-child{color:var(--err)}.ttpx-z{display:flex;align-items:center;gap:20px;border:2px solid var(--linea);padding:8px 18px;outline:0}.ttpx-z>b{font-size:3.2rem;line-height:1;color:var(--err);font-family:var(--mano,inherit)}.ttpf-cad{display:flex;flex-wrap:wrap;align-items:center;gap:8px}.ttpf-fr{display:inline-flex;flex-direction:column;text-align:center}.ttpf-fr>span{padding:2px 6px}.ttpf-fr>span:first-child{border-bottom:2px solid currentColor}@media (max-width:640px){.ttpx-p.fo>div{grid-template-columns:1fr}.ttpx-b{gap:10px}.ttpx-b span{font-size:.85rem}.ttpx-p{grid-template-columns:28px 1fr}}" +
   ".ttpx-print{display:none}@media print{body.ttpx-imp{background:#fff!important}body.ttpx-imp>*:not(.ttpx-print){display:none!important}body.ttpx-imp .ttpx-print{display:block;color:#000;font:10.5pt Arial,sans-serif}.ttpx-print h1{font-size:14pt;margin:0 0 6pt;color:#000}.ttpx-print p{color:#000;margin:0 0 8pt}.ttpx-print li{break-inside:avoid;margin:0 0 8pt;color:#000}.ttpx-print ol{padding-left:20pt}.ttpx-print .d{columns:2;column-gap:20pt}.ttpx-print section:first-child .d li{padding-bottom:12pt;border-bottom:1px solid #777}.ttpx-print .h li{padding-bottom:60pt}.ttpx-print section+section{break-before:page}}";
 document.head.appendChild(css);
 var NOM = "Hidrógeno Helio Litio Berilio Boro Carbono Nitrógeno Oxígeno Flúor Neón Sodio Magnesio Aluminio Silicio Fósforo Azufre Cloro Argón Potasio Calcio Escandio Titanio Vanadio Cromo Manganeso Hierro Cobalto Níquel Cobre Cinc Galio Germanio Arsénico Selenio Bromo Kriptón Rubidio Estroncio Itrio Circonio Niobio Molibdeno Tecnecio Rutenio Rodio Paladio Plata Cadmio Indio Estaño Antimonio Telurio Yodo Xenón Cesio Bario";
 var G = lee(CL, null), hay = deCodigo(location.hash.slice(1)), sem = E.s;
-if (G && CUR[G.c] && X[G.m] && G.fin && !(hay && sem)){ E.m = G.m; E.c = G.c; E.b = G.b || ""; empieza(G.s, G.r || [], G.fin); } else inicio();
+if (G && CUR[G.c] && X[G.m] && G.fin && (!(hay && sem) || G.s === sem && G.c === E.c && G.m === E.m && (G.b || "") === E.b && (G.n ? 1 : 0) === E.n)){ E.m = G.m; E.c = G.c; E.n = G.n ? 1 : 0; E.b = G.b || ""; empieza(G.s, G.r || [], G.fin); } else inicio();
 window.addEventListener("hashchange", function(){ if (!Q && deCodigo(location.hash.slice(1))) inicio(); });
 })();
