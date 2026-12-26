@@ -180,7 +180,7 @@ header.topbar{border-bottom:0}
 nav.tabs{display:grid;grid-auto-flow:column;grid-auto-columns:auto;gap:0}
 nav.tabs .tab-btn,nav.tabs .tab-btn:hover,nav.tabs .tab-btn.active{background:var(--k1)!important;color:#17202b!important;border:0;border-bottom:7px solid transparent;font-size:1.08rem;font-weight:700;padding:15px 14px 9px;text-align:left}
 nav.tabs .tab-btn:nth-child(2){background:var(--k2)!important}nav.tabs .tab-btn:nth-child(3){background:var(--k3)!important}nav.tabs .tab-btn:nth-child(4){background:var(--k4)!important}nav.tabs .tab-btn:nth-child(5){background:var(--k5)!important}
-nav.tabs .tab-btn:nth-child(6){background:var(--k6)!important;color:#fff!important}nav.tabs .tab-btn:nth-child(7){background:var(--k7)!important;color:#fff!important}
+nav.tabs .tab-btn:nth-child(6){background:var(--k6)!important;color:#fff!important}nav.tabs .tab-btn:nth-child(n+7){background:var(--k7)!important;color:#fff!important}nav.tabs .tab-btn[href="/examenes/"]{background:#b3142a!important}
 nav.tabs .tab-btn:hover{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
 nav.tabs .tab-btn.active{border-bottom-color:#17202b}nav.tabs .tab-btn:nth-child(6).active{border-bottom-color:var(--k1)}
 .section-sub{font-size:1.06rem}
@@ -212,6 +212,6 @@ html[data-theme] .quiz-opt{border-width:2px}html[data-theme] .quiz-opt.wrong{tex
 @media (min-width:761px) and (max-width:1000px){nav.tabs .tab-btn,nav.tabs .tab-btn:hover,nav.tabs .tab-btn.active{font-size:.95rem;padding:13px 9px 7px}}
 @media (max-width:760px){
   nav.tabs{grid-auto-flow:row;grid-template-columns:1fr 1fr;margin:2px 0 0;padding:0;overflow:visible}
-  nav.tabs .tab-btn{white-space:normal}nav.tabs .tab-btn:nth-child(7){grid-column:1/-1}
+  nav.tabs .tab-btn{white-space:normal}nav.tabs .tab-btn:nth-child(7):last-child{grid-column:1/-1}
   details.acc>summary:has(.lvl-pill){padding:13px 16px}details.acc>summary .lvl-pill{display:block;min-width:0;font-size:1.35rem}
 }
