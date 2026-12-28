@@ -215,3 +215,7 @@ html[data-theme] .quiz-opt{border-width:2px}html[data-theme] .quiz-opt.wrong{tex
   nav.tabs .tab-btn{white-space:normal}nav.tabs .tab-btn:nth-child(7):last-child{grid-column:1/-1}
   details.acc>summary:has(.lvl-pill){padding:13px 16px}details.acc>summary .lvl-pill{display:block;min-width:0;font-size:1.35rem}
 }
+/* Fondo de moléculas y reacciones: vivo en los márgenes y suave detrás del texto */
+html[data-theme] body::before{content:"";display:block;position:fixed;inset:0;z-index:-1;width:auto;height:auto;pointer-events:none;animation:none;transform:none;filter:none;mix-blend-mode:normal;background:url(/assets/fondo-quimica.svg) center top/1600px;opacity:.5;--m:linear-gradient(90deg,#000 calc(50% - 680px),rgba(0,0,0,.3) calc(50% - 600px),rgba(0,0,0,.3) calc(50% + 600px),#000 calc(50% + 680px));-webkit-mask:var(--m);mask:var(--m)}
+@media(max-width:700px){html[data-theme] body::before{background-size:1000px;opacity:.13;-webkit-mask:none;mask:none}}
+@media print{html[data-theme] body::before{display:none}}
